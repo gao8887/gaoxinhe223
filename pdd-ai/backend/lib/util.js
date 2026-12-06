@@ -7,7 +7,7 @@ const fs = require('fs');
 const path = require('path');
 
 const LOG_DIR = path.join(__dirname, '..', 'logs');
-const DATA_DIR = path.join(__dirname, 'data');
+const DATA_DIR = path.join(__dirname, '..', 'data');
 
 /**
  * 确保目录存在（不存在则递归创建）

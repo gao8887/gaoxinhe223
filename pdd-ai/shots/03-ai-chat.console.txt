@@ -1,7 +1,0 @@
-[console.log] [API] GET /health -> {code:0,msg:ok,data:Object}
-[console.log] [gxh_ai] 发给 LLM 的 messages（前端侧，不含 system）: [{"role":"user","content":"冬天农村土狗怕冷，有什么保暖的？"}]
-[console.log] [gxh_ai] 请求接口：POST /api/ai/chat  session=新会话
-[console.log] [gxh_ai] 收到的 LLM 回复： 按您的要求，这几件比较合适：[[G1005]] 狗狗过冬神器 农村土狗加厚狗窝（¥45，冬季爆款）；[[G1001]] 猫狗四季雨雪保暖防水寒衣（¥28，1.7万人收藏）。需要我帮您对比哪一项？
-[console.log] [gxh_ai] 命中的商品卡片： ["G1005 狗狗过冬神器 农村土狗加厚狗窝","G1001 猫狗四季雨雪保暖防水寒衣"]
-[console.log] [gxh_ai] Token 用量： {"prompt_tokens":1389,"completion_tokens":97,"total_tokens":1486,"mock":true}
-[console.log] [AI 回复] 会话 #15 | 演示回复 · deepseek-ai/DeepSeek-V4-Flash · 1486 tokens
