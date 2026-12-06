@@ -75,7 +75,7 @@ function buildSystemPrompt(goods = GOODS_CATALOG.slice(0, GOODS_CONTEXT_LIMIT)) 
  * 构造"结构化输出"接口的 system prompt（Harness Engineering 方向）
  * @returns {string} system prompt 全文
  */
-function buildStructuredPrompt() {
+function buildStructuredPrompt(goods = GOODS_CATALOG) {
   return [
     '你是电商客服的意图解析引擎，只输出 JSON，不要输出任何解释文字、不要加代码块围栏。',
     '',
@@ -90,10 +90,14 @@ function buildStructuredPrompt() {
     '  "need_review": true或false（当 confidence 小于 0.6 时为 true）',
     '}',
     '',
+    '【商品库】（编号｜名称｜分类｜价格）',
+    ...goods.map(g => `${g.id}｜${g.name}｜${g.category}｜¥${g.price}`),
+    '',
     '【约束】',
     '1. 字段名、类型必须与上面完全一致，不能少字段、不能多字段。',
-    '2. goods_ids 只能取自商品库编号，不确定时给空数组。',
-    '3. reply 面向顾客，不能出现"JSON""字段"等术语。'
+    '2. goods_ids 只能从上表挑选真实编号，严禁编造；确实无合适商品时才给空数组。',
+    '3. 判断为推荐类（recommend / price）时，goods_ids 至少给 1 个。',
+    '4. reply 面向顾客，不能出现"JSON""字段""编号"等术语。'
   ].join('\n');
 }
 
