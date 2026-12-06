@@ -77,6 +77,17 @@ npm start
 # 浏览器打开 http://localhost:8325/index.html
 ```
 
+## 部署上线（公网可访问）
+
+GitHub Pages 只能托管静态文件，跑不了 Node 后端，所以**前端放 Pages、后端单独部署**：
+
+1. 后端部署到 Render（免费版够用），仓库里已带 `render.yaml` 蓝图与 `Dockerfile`；
+2. 在 [frontend/js/gxh_config.js](frontend/js/gxh_config.js) 里把 `GXH_BACKEND_BASE_URL` 填成后端公网地址；
+3. 推送后 Pages 会自动更新，链接即可正常加载商品、对话。
+
+完整步骤见 [部署上线.md](部署上线.md)，环境变量模板见 [.env.example](.env.example)。
+后端已开放 CORS（`Access-Control-Allow-Origin: *`），跨域请求可直接用。
+
 后端启动后终端会打印：
 
 ```

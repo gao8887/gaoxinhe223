@@ -1,0 +1,33 @@
+# =============================================================================
+#  Render 部署蓝图（放在仓库根目录 web/ 下）
+#  作用：把 pdd-ai 的 Node 后端 + 前端一起部署成一个公网 Web 服务
+#  用法：Render 控制台 -> New -> Blueprint -> 选择本仓库，会自动读取本文件
+#  作者：高薪和  学号：24001010223
+# =============================================================================
+services:
+  - type: web
+    name: pdd-ai-223
+    runtime: node
+    plan: free
+    region: singapore
+    rootDir: pdd-ai
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      # 真实调用大模型（不再用离线模拟）
+      - key: LLM_MOCK
+        value: "0"
+      - key: LLM_BASE_URL
+        value: https://api.siliconflow.cn/v1
+      - key: LLM_MODEL
+        value: deepseek-ai/DeepSeek-V4-Flash
+      - key: LLM_TIMEOUT
+        value: "60000"
+      - key: LLM_TEMPERATURE
+        value: "0.3"
+      # 密钥不写进仓库，部署时在 Render 面板里手动填
+      - key: LLM_API_KEY
+        sync: false
+      - key: NODE_VERSION
+        value: "20"
