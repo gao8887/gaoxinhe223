@@ -115,11 +115,18 @@ function gxh_ai_cards(goods) {
 
 /**
  * 把 LLM 回复里的 [[G1001]] 标记替换成可读的商品名，避免把标记直接显示给用户
+ * 说明：标记本身用于后端解析商品，展示时要去掉；同时清理中文之间多余的空格，
+ *       否则会出现"可以看看  加厚狗窝"这种别扭的间隙。
  * @param {string} text - 模型回复原文
- * @returns {string} 去掉标记后的文本
+ * @returns {string} 去掉标记、整理空格后的文本
  */
 function gxh_strip_goods_tags(text) {
-  return String(text).replace(/\[\[([A-Z]\d{4})\]\]\s*/g, '').trim();
+  return String(text)
+    .replace(/\[\[([A-Z]\d{4})\]\]/g, '')
+    // 中文（或中文标点）之间的空白直接去掉
+    .replace(/([\u4e00-\u9fa5，。！？、；：）】])\s+(?=[\u4e00-\u9fa5，。！？、；：（【])/g, '$1')
+    .replace(/[ \t]{2,}/g, ' ')
+    .trim();
 }
 
 /**

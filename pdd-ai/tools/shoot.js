@@ -220,6 +220,29 @@ async function runTask(cdp, task, index) {
   await send('Page.navigate', { url: BASE + task.url });
   await new Promise(r => setTimeout(r, task.wait || 1000));
 
+  /**
+   * 等待页面把请求处理完（发送按钮从 disabled 恢复）
+   * 说明：真实大模型调用耗时不确定，固定 sleep 容易截到"正在思考"，
+   *       所以改成轮询按钮状态，最多等 timeout 毫秒。
+   * @param {number} [timeout=25000] - 最长等待时间
+   * @returns {Promise<void>} 完成
+   */
+  const waitIdle = async (timeout = 25000) => {
+    const startedAt = Date.now();
+    while (Date.now() - startedAt < timeout) {
+      const r = await send('Runtime.evaluate', {
+        expression: 'document.getElementById("gxh_ai_send") ? document.getElementById("gxh_ai_send").disabled : false'
+      });
+      if (r.result && r.result.value === false) {
+        // 再多等 300ms，确保 DOM 渲染与滚动完成
+        await new Promise(res => setTimeout(res, 300));
+        return;
+      }
+      await new Promise(res => setTimeout(res, 300));
+    }
+    console.warn('  ⚠ 等待超时（' + timeout + 'ms），可能仍在请求中');
+  };
+
   // 结构化输出任务：先切到 JSON 模式，再由脚本模拟用户输入并点击发送
   if (task.clickTab) {
     await send('Runtime.evaluate', {
@@ -231,9 +254,12 @@ async function runTask(cdp, task, index) {
       await send('Runtime.evaluate', {
         expression: `(function(){var i=document.getElementById('gxh_ai_input');i.value=${q};i.dispatchEvent(new Event('input'));document.getElementById('gxh_ai_send').click();})()`
       });
-      await new Promise(r => setTimeout(r, 2500));
+      await waitIdle();
     }
   }
+
+  // 页面自带 ?q= 参数的对话任务，同样等回复结束再截图
+  if (task.url.includes('?q=')) await waitIdle();
 
   if (task.after) await task.after(send);
 

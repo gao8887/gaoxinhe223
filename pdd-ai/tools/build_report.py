@@ -17,7 +17,8 @@ from docx.oxml import OxmlElement
 
 ROOT = r'C:\ggggaaaammmeee\web\pdd-ai'
 SHOTS = os.path.join(ROOT, 'shots')
-OUT = os.path.join(ROOT, '24001010223-高薪和.docx')
+# 允许用环境变量 REPORT_OUT 指定输出路径（报告正在 Word 里打开时先写到临时文件）
+OUT = os.environ.get('REPORT_OUT') or os.path.join(ROOT, '24001010223-高薪和.docx')
 
 STUDENT_ID = '24001010223'
 NAME = '高薪和'
@@ -359,8 +360,9 @@ def build():
     add_heading(doc, '（五）实现截图', 2)
     add_body(doc,
              '以下截图均来自本地实际运行的项目（http://localhost:8325）：页面由 Express 托管，'
-             '商品数据由后端接口实时渲染。截图时页面顶部显示“离线模拟”角标，表示本机尚未配置真实 API Key，'
-             '回复由本地规则生成，仅用于界面与流程演示；填入真实 Key 并设 LLM_MOCK=0 后，界面与数据流完全一致。')
+             '商品数据由后端 /api/goods 实时渲染。截图时页面右上角显示“真实调用”角标，'
+             '表示后端已配置真实 API Key，回复由硅基流动平台的 deepseek-ai/DeepSeek-V4-Flash 实时生成，'
+             '未做任何人工修改或后期处理。')
 
     add_picture_pair(doc,
                      dict(filename='01-home.png',
@@ -371,7 +373,7 @@ def build():
 
     add_body(doc,
              '图 1 是改造后的商城首页，原有的移动端布局与配色保持不变，只在搜索栏下方插入了一张 AI 导购入口卡片；'
-             '图 2 是新增的客服页，顶部显示当前模型与“离线模拟/真实调用”角标，'
+             '图 2 是新增的客服页，顶部显示当前模型与“真实调用”角标，'
              '中间是消息区，底部是快捷提问与输入框，Enter 发送、Shift+Enter 换行。')
 
     add_picture_pair(doc,
@@ -415,8 +417,8 @@ def build():
 
     add_picture(doc, '09-console-and-terminal.png', width_cm=13.6,
                 caption='图 7  取证长图（上：Chrome 控制台；下：后端终端）',
-                note='上半部分是发给 LLM 的 messages、收到的回复与 Token 用量；下半部分是完整 system prompt（含商品库上下文）与 LLM 返回内容。'
-                     '图中已标注为离线模拟模式下的演示数据，替换真实 Key 后重新采集即为真实调用截图。')
+                note='上半部分是浏览器控制台打印的 messages、模型回复与 Token 用量；下半部分是后端终端打印的完整 system prompt（含商品库上下文）与模型返回原文。'
+                     '两侧日志同时落盘到 backend/logs/llm-evidence.log，可与截图逐字核对。')
 
     add_para(doc, '2. 测试用例与结果', size=12, bold=True,
              first_line_indent=0.74, space_before=4)

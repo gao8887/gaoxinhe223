@@ -102,7 +102,7 @@
 .gxh_ai_page {
   display: flex;
   flex-direction: column;
-  height: 786px;
+  height: 880px;
   max-width: 480px;
   margin: 0 auto;
   background: #f7f7fa;
@@ -263,6 +263,10 @@
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
   white-space: pre-wrap;
   word-break: break-word;
+  /* flex 子项默认 min-width:auto，长内容会把气泡撑出屏幕，这里强制收敛 */
+  min-width: 0;
+  max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .gxh_ai_msg_user .gxh_ai_bubble {
@@ -339,7 +343,8 @@
   line-height: 1.55;
   white-space: pre-wrap;
   word-break: break-all;
-  max-height: 260px;
+  max-height: 340px;
+  max-width: 100%;
   overflow: auto;
 }
 
