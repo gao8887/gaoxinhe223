@@ -315,13 +315,13 @@
 
     <div class="gxh_api_bar">
       <span class="gxh_method_tag">RAG</span>
-      <span class="gxh_api_url">GET /api/kb/list</span>
+      <span class="gxh_api_url">GET /api/223/kb/list</span>
       <span class="gxh_sep">·</span>
-      <span class="gxh_api_url">POST /api/kb/upload</span>
+      <span class="gxh_api_url">POST /api/223/kb/upload</span>
       <span class="gxh_sep">·</span>
-      <span class="gxh_api_url">POST /api/kb/ask</span>
+      <span class="gxh_api_url">POST /api/223/kb/ask</span>
       <span class="gxh_sep">·</span>
-      <span class="gxh_api_url">DELETE /api/kb/file/:id</span>
+      <span class="gxh_api_url">DELETE /api/223/kb/file/:id</span>
     </div>
 
     <div class="gxh_layout">
@@ -413,7 +413,7 @@
     // ========== 加载知识库列表 ==========
     async function gxh_load_kb_list() {
       try {
-        const res = await fetch('/api/kb/list');
+        const res = await fetch('/api/223/kb/list');
         const data = await res.json();
         console.log('[gxh] GET /api/kb/list:', data);
         const list = document.getElementById('gxh_kb_list');
@@ -451,7 +451,7 @@
     }
 
     async function gxh_load_all_file_counts() {
-      const res = await fetch('/api/kb/list');
+      const res = await fetch('/api/223/kb/list');
       const data = await res.json();
       if (data.code === 0) {
         data.data.forEach(kb => {
@@ -489,7 +489,7 @@
 
     async function gxh_load_kb_files_detail(kb_id) {
       try {
-        const res = await fetch('/api/kb/files?gxh_kb_id=' + kb_id);
+        const res = await fetch('/api/223/kb/files?gxh_kb_id=' + kb_id);
         const data = await res.json();
         console.log('[gxh] GET /api/kb/files?gxh_kb_id=' + kb_id, data);
         if (data.code !== 0) return;
@@ -510,7 +510,7 @@
           item.querySelector('button').addEventListener('click', async (e) => {
             e.stopPropagation();
             if (!confirm('确认删除 ' + f.gxh_filename + ' ？')) return;
-            await fetch('/api/kb/file/' + f.gxh_id, { method: 'DELETE' });
+            await fetch('/api/223/kb/file/' + f.gxh_id, { method: 'DELETE' });
             gxh_toast('已删除');
             gxh_load_kb_list();
             if (gxh_selected_kb_id) gxh_load_kb_files_detail(gxh_selected_kb_id);
@@ -560,7 +560,7 @@
         fd.append('gxh_kb_id', kbSelect.value);
 
         try {
-          const res = await fetch('/api/kb/upload', { method: 'POST', body: fd });
+          const res = await fetch('/api/223/kb/upload', { method: 'POST', body: fd });
           const data = await res.json();
           console.log('[gxh] POST /api/kb/upload ' + f.name, data);
           if (data.code === 0) {
@@ -628,7 +628,7 @@
       gxh_add_thinking();
 
       try {
-        const res = await fetch('/api/kb/ask', {
+        const res = await fetch('/api/223/kb/ask', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({

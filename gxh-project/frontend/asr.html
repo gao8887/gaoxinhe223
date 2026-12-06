@@ -253,7 +253,7 @@
 
     <div class="gxh_api_bar">
       <span class="gxh_method_tag">ASR</span>
-      <span class="gxh_api_url">POST /api/asr/recognize</span>
+      <span class="gxh_api_url">POST /api/223/asr/recognize</span>
       <span class="gxh_sep">·</span>
       <span>模型: <b style="color:#ff8eaf">qwen/qwen3.8-omni-flash</b></span>
     </div>
@@ -450,7 +450,7 @@
       fd.append('gxh_audio', gxh_selected_file);
 
       try {
-        const res = await fetch('/api/asr/recognize', { method: 'POST', body: fd });
+        const res = await fetch('/api/223/asr/recognize', { method: 'POST', body: fd });
         const data = await res.json();
         console.log('[gxh ASR] 接口原始返回:', data);
 

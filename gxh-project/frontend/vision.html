@@ -228,7 +228,7 @@
 
     <div class="gxh_api_bar">
       <span class="gxh_method_tag">VISION</span>
-      <span class="gxh_api_url">POST /api/vision/describe</span>
+      <span class="gxh_api_url">POST /api/223/vision/describe</span>
       <span class="gxh_sep">·</span>
       <span>模型: <b style="color:#38ef7d">Qwen/Qwen3-VL-8B-Instruct</b></span>
     </div>
@@ -382,7 +382,7 @@
       fd.append('gxh_prompt', promptInput.value);
 
       try {
-        const res = await fetch('/api/vision/describe', { method: 'POST', body: fd });
+        const res = await fetch('/api/223/vision/describe', { method: 'POST', body: fd });
         const data = await res.json();
         console.log('[gxh Vision] 接口原始返回:', data);
 

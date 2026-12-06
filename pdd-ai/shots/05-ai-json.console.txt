@@ -1,0 +1,4 @@
+[console.log] [API] GET /health -> {code:0,msg:ok,data:Object}
+[console.log] [模式切换] json
+[console.log] [API] POST /ai/recommend -> {code:0,msg:ok,data:Object}
+[console.log] [结构化输出] 完整返回： {"intent":"price","category":"男装","budget":300,"goods_ids":["G1010","G1009"],"reply":"为您挑了 2 件，价格都在预算内，可以点开卡片看详情。","confidence":0.87,"need_review":false,"goods":[{"id":"G1010","name":"男士冬季冲锋衣 三合一可拆卸","price":268,"origin":599,"category":"男装","icon":"🧥","tags":["防风防水","可拆内胆"],"sold":"6721","ship":"48小时内发货","desc":"三合一冲锋衣，外层防风防水指数10000mm，内胆抓绒可拆，适合-5℃至15℃。"},{"id":"G1009","name":"男士加绒卫衣 冬季加厚连帽","price":89,"origin":199,"category":"男装","icon":"👕","tags":["加绒加厚","七天无理由"],"sold":"1.5万","ship":"48小时内发货","desc":"380g加绒面料连帽卫衣，宽松版型，M-4XL，黑白灰藏青四色可选。"}],"usage":{"prompt_tokens":32,"completion_tokens":120,"total_tokens":152,"mock":true},"model":"deepseek-ai/DeepSeek-V4-Flash","mode":"mock","retried":false,"elapsed_ms":1}

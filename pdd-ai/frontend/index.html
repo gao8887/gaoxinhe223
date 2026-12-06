@@ -1,0 +1,161 @@
+<!--
+=============================================================================
+  页面名称：拼多多 · AI 导购（商城首页）
+  功能简介：在课上完成的仿拼多多移动端页面上扩展 AI 入口，商品数据由后端 /api/goods 提供，
+           点击"AI 导购"或首页入口卡片进入 AI 客服页。
+  作者：高薪和  学号：24001010223
+  建立时间：2026-12-06
+  使用模型：DeepSeek-V4-Flash（后端通过 SiliconFlow 调用）
+  依赖：css/pdd.css、css/gxh_ai.css、js/gxh_common.js、js/gxh_shop.js、
+        font/font_f7pxn1abi9u/iconfont.css（本地图标字体，无 CDN）
+=============================================================================
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>拼多多 · AI 导购｜高薪和 24001010223</title>
+  <link rel="stylesheet" href="font/font_f7pxn1abi9u/iconfont.css">
+  <link rel="stylesheet" href="css/pdd.css">
+  <link rel="stylesheet" href="css/gxh_ai.css">
+</head>
+
+<body class="gxh_body">
+  <!-- 首页 -->
+  <div class="gxh_page gxh_page-home" id="gxh_page_home">
+    <div class="gxh_search-bar" id="gxh_go_search">
+      <div class="gxh_search-input-wrap">
+        <span class="gxh_search-text">🔍 狗狗过冬神器农村 🔥</span>
+      </div>
+    </div>
+
+    <nav class="gxh_tab-nav" id="gxh_tab_nav">
+      <ul>
+        <li class="gxh_active" data-cat="推荐">推荐</li>
+        <li data-cat="食品">食品</li>
+        <li data-cat="百货">百货</li>
+        <li data-cat="男装">男装</li>
+        <li data-cat="鞋包">鞋包</li>
+        <li data-cat="水果">水果</li>
+        <li data-cat="医药">医药</li>
+      </ul>
+    </nav>
+
+    <!-- AI 导购主入口 -->
+    <a class="gxh_ai_entry" href="ai.html">
+      <div class="gxh_ai_entry_icon">🤖</div>
+      <div class="gxh_ai_entry_text">
+        <div class="gxh_ai_entry_title">问问 AI 导购 · 帮你挑</div>
+        <div class="gxh_ai_entry_desc">说需求就行，比如"50 元以内的宿舍屯粮"</div>
+      </div>
+      <div class="gxh_ai_entry_go">去问 ›</div>
+    </a>
+
+    <div class="gxh_icon-nav">
+      <div class="gxh_icon-item"><span class="gxh_icon_emoji">⚡</span><span>限时秒杀</span></div>
+      <div class="gxh_icon-item"><span class="gxh_icon_emoji">🥬</span><span>多多买菜</span></div>
+      <div class="gxh_icon-item"><span class="gxh_icon_emoji">🎡</span><span>现金大转盘</span></div>
+      <div class="gxh_icon-item"><span class="gxh_icon_emoji">💰</span><span>9块9特卖</span></div>
+      <div class="gxh_icon-item"><span class="gxh_icon_emoji">🧩</span><span>其他</span></div>
+    </div>
+
+    <div class="gxh_section-title">
+      <span class="gxh_title-left">百亿补贴</span>
+      <span style="color:#666">官方补贴 · 100%正品 ></span>
+    </div>
+
+    <div class="gxh_goods-row4" id="gxh_goods_row4"></div>
+
+    <div class="gxh_section-title">
+      <span class="gxh_title-left">猜你喜欢</span>
+      <span style="color:#666" id="gxh_goods_count">加载中…</span>
+    </div>
+
+    <div class="gxh_goods-container" id="gxh_goods_container"></div>
+  </div>
+
+  <!-- 搜索页 -->
+  <div class="gxh_page gxh_page-search" id="gxh_page_search">
+    <div class="gxh_search-top-bar">
+      <span class="gxh_back-btn" id="gxh_back_home">←</span>
+      <div class="gxh_search-input-wrap">
+        <span>商品 ▎</span>
+        <input type="text" value="狗狗过冬神器农村" id="gxh_search_input">
+      </div>
+      <span class="gxh_search-btn" id="gxh_search_btn">搜索</span>
+    </div>
+
+    <div class="gxh_search-block">
+      <div class="gxh_block-title"><span>最近搜索</span><span>🗑️</span></div>
+      <div class="gxh_tag-row">
+        <span class="gxh_search-tag">莫名其妙的东西</span>
+        <span class="gxh_search-tag">吧唧</span>
+        <span class="gxh_search-tag">椅子</span>
+        <span class="gxh_search-tag">劲仔</span>
+        <span class="gxh_search-tag">白鞋</span>
+        <span class="gxh_search-tag">宿舍屯粮</span>
+        <span class="gxh_search-tag">耳塞</span>
+        <span class="gxh_search-tag">更多 ▾</span>
+      </div>
+    </div>
+
+    <div class="gxh_search-block">
+      <div class="gxh_block-title"><span>搜索发现</span><span>👁️ | ☰</span></div>
+      <div class="gxh_tag-row">
+        <span class="gxh_search-tag">iqoo12pro机壳<span class="gxh_hot-tag">热</span></span>
+        <span class="gxh_search-tag">狗窝</span>
+        <span class="gxh_search-tag">白鞋</span>
+        <span class="gxh_search-tag">洗面奶</span>
+        <span class="gxh_search-tag">男鞋</span>
+        <span class="gxh_search-tag">面包</span>
+        <span class="gxh_search-tag">零食</span>
+        <span class="gxh_search-tag">鞋子</span>
+        <span class="gxh_search-tag">椅子</span>
+        <span class="gxh_search-tag">t恤</span>
+        <span class="gxh_search-tag">冬季狗窝</span>
+        <span class="gxh_search-tag">收纳包</span>
+        <span class="gxh_search-tag">早餐</span>
+        <span class="gxh_search-tag">牛奶</span>
+        <span class="gxh_search-tag">吧唧</span>
+      </div>
+    </div>
+
+    <div class="gxh_goods-container" id="gxh_search_result"></div>
+  </div>
+
+  <!-- 会话页：把原来的静态聊天列表升级为真实会话，点击可继续对话 -->
+  <div class="gxh_page gxh_page-chat" id="gxh_page_chat">
+    <div class="gxh_chat-header">AI 导购会话</div>
+    <div class="gxh_chat-list" id="gxh_session_list"></div>
+    <div class="gxh_fold-tip">已折叠 3 天前的消息 | <span style="color:#0066cc">一键已读</span></div>
+    <div class="gxh_chat-goods-grid" id="gxh_chat_goods_grid"></div>
+  </div>
+
+  <!-- 底部导航 -->
+  <footer class="gxh_bottom-nav">
+    <ul>
+      <li data-page="home" class="gxh_active"><i class="iconfont icon-shouye"></i>
+        <div>首页</div>
+      </li>
+      <li data-page="ai"><i class="iconfont icon-liaotianjilu"></i>
+        <div>AI 导购</div>
+      </li>
+      <li data-page="search"><i class="iconfont icon-shuangshiyi"></i>
+        <div>搜索</div>
+      </li>
+      <li data-page="chat" class="gxh_msg-badge"><i class="iconfont icon-liaotianjilu"></i>
+        <div>消息</div><span>99+</span>
+      </li>
+      <li data-page="mine"><i class="iconfont icon-gerenzhongxin-zhihui"></i>
+        <div>个人中心</div>
+      </li>
+    </ul>
+  </footer>
+
+  <script src="js/gxh_common.js"></script>
+  <script src="js/gxh_shop.js"></script>
+</body>
+
+</html>

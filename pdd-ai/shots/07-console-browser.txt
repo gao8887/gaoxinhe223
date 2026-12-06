@@ -1,0 +1,7 @@
+[log] [API] GET /health -> {code:0, msg:ok, data:Object}
+[log] [gxh_ai] 发给 LLM 的 messages（前端侧，不含 system）: [{"role":"user","content":"50元以内的宿舍屯粮推荐"}]
+[log] [gxh_ai] 请求接口：POST /api/ai/chat  session=新会话
+[log] [gxh_ai] 收到的 LLM 回复： 按您的要求，这几件比较合适：[[G1006]] 劲仔小鱼干 香辣味 20 包整箱（¥19.9，宿舍屯粮）；[[G1007]] 半成品早餐面包 手撕吐司 1kg（¥24.8，7天短保）；[[G1008]] 纯牛奶整箱 250ml×24 盒（¥49.9，日期新鲜）。都在 ¥50 预算内，需要我帮您对比哪一项？
+[log] [gxh_ai] 命中的商品卡片： ["G1006 劲仔小鱼干 香辣味 20 包整箱","G1007 半成品早餐面包 手撕吐司 1kg","G1008 纯牛奶整箱 250ml×24 盒"]
+[log] [gxh_ai] Token 用量： {"prompt_tokens":1393,"completion_tokens":153,"total_tokens":1546,"mock":true}
+[log] [AI 回复] 会话 #14 | 演示回复 · deepseek-ai/DeepSeek-V4-Flash · 1546 tokens

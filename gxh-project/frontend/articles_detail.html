@@ -109,7 +109,7 @@
         return;
       }
 
-      fetch('/api/articles/' + gxh_id)
+      fetch('/api/223/articles/' + gxh_id)
         .then(function (gxh_res) { return gxh_res.json(); })
         .then(function (gxh_data) {
           console.log('[gxh] /api/articles/:id 返回:', gxh_data);

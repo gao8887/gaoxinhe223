@@ -249,7 +249,7 @@
 
     <div class="gxh_api_bar">
       <span class="gxh_method_tag">POST</span>
-      <span class="gxh_api_url">/api/ai/foodie</span>
+      <span class="gxh_api_url">/api/223/ai/foodie</span>
       <span style="color:rgba(255,255,255,0.5);font-size:13px;">AI 服务提供方：</span>
       <select class="gxh_provider_select" id="gxh_provider_select">
         <option value="siliconflow">🔵 硅基流动 SiliconFlow</option>
@@ -353,7 +353,7 @@
       gxh_add_thinking();
 
       try {
-        const gxh_res = await fetch('/api/ai/foodie', {
+        const gxh_res = await fetch('/api/223/ai/foodie', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ messages: gxh_history.slice(-10), provider: gxh_provider })

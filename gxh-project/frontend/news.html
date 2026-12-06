@@ -155,7 +155,7 @@
       var gxh_list = document.getElementById('gxh_news_list');
       var gxh_count = document.getElementById('gxh_count');
 
-      fetch('/api/news')
+      fetch('/api/223/news')
         .then(function (gxh_res) { return gxh_res.json(); })
         .then(function (gxh_data) {
           console.log('[gxh] /api/news 返回:', gxh_data);

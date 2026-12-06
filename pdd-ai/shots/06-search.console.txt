@@ -1,0 +1,2 @@
+[console.log] [API] GET /goods -> {code:0,msg:ok,data:Object}
+[console.log] [商城] 商品加载完成，共 22 件
