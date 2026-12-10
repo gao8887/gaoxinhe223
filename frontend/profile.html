@@ -1,0 +1,154 @@
+﻿<!DOCTYPE html>
+<!--
+  页面名称：个人中心
+  姓名：gaoxinhe | 学号：24001010223 |
+  时间：2026-12-08 | 大模型：DeepSeek-V4-Flash
+  说明：按拼多多真机个人中心截图实现：头像昵称与收货地址、省钱月卡、我的订单五宫格、
+        商品收藏/优惠券/历史浏览/退款售后/店铺关注、专属客服/充值中心/火车票/首件抢五折、商品流。
+-->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>个人中心 - 拼多多</title>
+  <link rel="stylesheet" href="fonts/font_f7pxn1abi9u/iconfont.css">
+  <link rel="stylesheet" href="css/pdd.css">
+</head>
+
+<body class="gxh-body">
+  <!-- 用户信息 -->
+  <div class="gxh-profile-head">
+    <a class="gxh-profile-avatar" href="login.html" id="gxh_avatar_login">
+      <img src="images/a4.jpg" alt="头像">
+      <span class="gxh-wx">◎</span>
+    </a>
+    <div class="gxh-profile-info">
+      <a class="gxh-profile-name" href="login.html" id="gxh_name_login">RevieVV</a>
+      <div class="gxh-profile-addr">📍 收货地址 ›</div>
+      <a class="gxh-profile-login-tip" href="login.html">点击头像/昵称可切换账号或重新登录 ›</a>
+    </div>
+    <a class="gxh-profile-set" href="login.html" id="gxh_set_login">⚙ 设置</a>
+  </div>
+
+  <!-- 省钱月卡 -->
+  <div class="gxh-month-card">
+    <b>省钱月卡</b>
+    <span>开通领124元优惠券 ›</span>
+  </div>
+
+  <!-- 我的订单 -->
+  <div class="gxh-order-box">
+    <div class="gxh-order-head">
+      <span>我的订单</span>
+      <span class="gxh-order-tip">✅ 专属客服 · 闪电退换</span>
+      <span class="gxh-all">全部 ›</span>
+    </div>
+    <div class="gxh-order-row">
+      <div class="gxh-order-cell"><i>💳</i><span>待付款</span></div>
+      <div class="gxh-order-cell"><i>👥</i><span>拼团中</span></div>
+      <div class="gxh-order-cell"><i>📦</i><span>打包中</span></div>
+      <div class="gxh-order-cell"><i>🚚</i><span class="gxh-num">1</span><span>待收货</span></div>
+      <div class="gxh-order-cell"><i>⭐</i><span class="gxh-num">6</span><span>评价</span></div>
+    </div>
+  </div>
+
+  <!-- 快捷入口 -->
+  <div class="gxh-shortcut-row">
+    <div class="gxh-shortcut-cell"><i>♥</i><span>商品收藏</span></div>
+    <div class="gxh-shortcut-cell"><i>🎫</i><span>优惠券</span></div>
+    <div class="gxh-shortcut-cell gxh-on"><i>👣</i><span>历史浏览</span></div>
+    <div class="gxh-shortcut-cell"><i>¥</i><span>退款售后</span></div>
+    <div class="gxh-shortcut-cell"><i>＋</i><span>店铺关注</span></div>
+  </div>
+
+  <!-- 服务入口 -->
+  <div class="gxh-service-row">
+    <div class="gxh-service-cell" onclick="location.href='ai.html'" style="cursor:pointer"><i>🎧</i><span>专属客服</span></div>
+    <div class="gxh-service-cell"><i>⚡</i><span>充值中心</span></div>
+    <div class="gxh-service-cell"><i>🚄</i><span>火车票</span></div>
+    <div class="gxh-service-cell gxh-on"><i>⑤</i><span>首件抢五折</span></div>
+  </div>
+
+  <!-- 猜你喜欢 -->
+  <div class="gxh-goods-container" style="padding-top:10px">
+    <div class="gxh-goods-item">
+      <a href="detail.html?id=G3008">
+        <img src="images/p-carpet.jpg" alt="地毯">
+        <div class="gxh-goods-info">
+          <p class="gxh-goods-name">地毯卧室床边毯客厅满铺 不论大小都是19.9</p>
+          <div class="gxh-goods-tag">预计后天送达 <em>无胶水更安全</em></div>
+          <div class="gxh-price-row">
+            <span class="gxh-price-label">券后</span>
+            <span class="gxh-price-now"><small>¥</small>6.88</span>
+          </div>
+          <p class="gxh-price-sold">全店总售18.2万+件</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="gxh-goods-item">
+      <a href="detail.html?id=G3009">
+        <img src="images/p-underwear.jpg" alt="男士内裤">
+        <div class="gxh-goods-info">
+          <p class="gxh-goods-name">【真维斯】新疆长绒棉男士内裤 5 条装</p>
+          <div class="gxh-goods-tag">百亿补贴 品牌 <em>先用后付</em></div>
+          <div class="gxh-price-row">
+            <span class="gxh-price-label">券后</span>
+            <span class="gxh-price-now"><small>¥</small>23.67</span>
+          </div>
+          <p class="gxh-price-sold">已抢13.1万+条</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="gxh-goods-item">
+      <a href="detail.html?id=G3002">
+        <img src="images/p-caster.jpg" alt="椅脚套">
+        <div class="gxh-goods-info">
+          <p class="gxh-goods-name">椅子滑轮脚套静音脚垫办公电脑椅滚轮固定器</p>
+          <div class="gxh-goods-tag">静音不刮地 <em>已包邮</em></div>
+          <div class="gxh-price-row">
+            <span class="gxh-price-now"><small>¥</small>5.9</span>
+          </div>
+          <p class="gxh-price-sold">全店总售900万+件</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="gxh-goods-item">
+      <a href="detail.html?id=G3010">
+        <img src="images/p-headphone.jpg" alt="耳机">
+        <div class="gxh-goods-info">
+          <p class="gxh-goods-name">双电竞级DAC芯片 高性能入耳式耳机</p>
+          <div class="gxh-goods-tag">112dB动态范围 <em>已包邮</em></div>
+          <div class="gxh-price-row">
+            <span class="gxh-price-now"><small>¥</small>129</span>
+          </div>
+          <p class="gxh-price-sold">已拼6.8万+件</p>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 商家后台入口（课程演示用：真实 App 无此入口，这里放在页面最底部，不干扰前台版面） -->
+  <a class="gxh-admin-entry" href="admin/login.html">商家后台入口 · 仅管理员 ›</a>
+
+  <!-- 底部导航 -->
+  <footer class="gxh-bottom-nav">
+    <ul>
+      <li><i class="iconfont icon-shouye"></i><div>首页</div></li>
+      <li class="gxh-nav-badge"><i class="iconfont icon-a-duoduoshipintab"></i><div>多多视频</div><span>8</span></li>
+      <li><div class="gxh-nav-1212">12.12</div><div>点我领券</div></li>
+      <li class="gxh-nav-badge"><i class="iconfont icon-liaotianjilu"></i><div>聊天</div><span>99+</span></li>
+      <li class="gxh-active"><i class="iconfont icon-gerenzhongxin-zhihui"></i><div>个人中心</div></li>
+    </ul>
+  </footer>
+
+  <script src="js/gxh_nav.js"></script>
+  <script>
+    console.log('[个人中心] 用户：RevieVV，待收货 1，评价 6');
+  </script>
+</body>
+
+</html>

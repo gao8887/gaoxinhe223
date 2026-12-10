@@ -1,0 +1,54 @@
+﻿# ============================================================================
+#  .gitignore —— 拼多多 · AI 导购客服
+#  作者：高薪和  学号：24001010223
+#  说明：以下内容不进版本库，避免泄露凭据、杜绝临时文件污染仓库。
+# ============================================================================
+
+# ---------- 依赖 ----------
+node_modules/
+
+# ---------- 本地凭据（绝不提交） ----------
+backend/.env
+*.env.local
+
+# ---------- 运行日志与运行期数据 ----------
+logs/
+*.log
+backend/logs/
+backend/data/*.json
+backend/lib/data/
+
+# ---------- 截图脚本产生的临时浏览器配置 ----------
+# Chrome 无头模式会生成几百个文件（History / Cookies / Cache 等），必须排除
+shots/.chrome-profile*/
+.chrome-profile*/
+
+# ---------- 截图产物（体积大，按需重新生成） ----------
+shots/*.png
+shots/*.txt
+
+# ---------- Office / 系统临时文件 ----------
+~$*
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- 编辑器 ----------
+.idea/
+.vscode/
+.trae/
+# ---------- 运行期数据库文件（MySQL 为主，SQLite 仅本地演示） ----------
+backend/data/*.sqlite
+
+# ---------- 提交包与历史报告（由打包脚本生成，不入库） ----------
+24001010223-*.docx
+24001010223-*.zip
+shots/.chrome*/
+
+# ---------- 报告生成产物（图片与中间 HTML 由脚本重新生成） ----------
+report/img/
+report/src/
+report/template.docx
+report/clone/
+report/admin-check/

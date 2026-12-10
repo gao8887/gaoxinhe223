@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<!--
+   姓名：gaoxinhe | 学号：24001010223 |
+   时间：2026-12-07 | 大模型：DeepSeek-V4-Flash |
+=============================================================================
+  页面名称：后台 · 数据看板（admin/index.html）
+  功能简介：统计卡片 + 两个 canvas 图表（各分类商品数量柱状图、近 7 天新增商品折线图）
+            + 热销 Top5 + 最近 AI 调用记录；图表数据全部来自 GET /api/admin/stats/overview。
+=============================================================================
+-->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>数据看板｜拼多多 · AI 导购 商家后台</title>
+  <link rel="stylesheet" href="../css/gxh_admin.css">
+</head>
+
+<body class="gxh_admin" data-page="dashboard">
+  <div class="gxh_layout">
+    <aside class="gxh_side" id="gxh_side"></aside>
+
+    <div class="gxh_main">
+      <header class="gxh_admin-top">
+        <h1 id="gxh_page_title">数据看板</h1>
+        <span class="gxh_crumb" id="gxh_page_crumb"></span>
+        <div class="gxh_who" id="gxh_who"></div>
+      </header>
+
+      <main class="gxh_admin-body">
+        <div class="gxh_cards" id="gxh_cards"></div>
+
+        <section class="gxh_panel">
+          <div class="gxh_panel-hd">
+            统计图表
+            <small>数据来源：GET /api/admin/stats/overview（数据库实时统计）</small>
+          </div>
+          <div class="gxh_panel-bd">
+            <div class="gxh_chart-row">
+              <div>
+                <div style="font-size:13px;color:#66708a;margin-bottom:10px">各分类商品数量</div>
+                <div class="gxh_chart-box"><canvas id="gxh_chart_bar"></canvas></div>
+              </div>
+              <div>
+                <div style="font-size:13px;color:#66708a;margin-bottom:10px">近 7 天新增商品</div>
+                <div class="gxh_chart-box"><canvas id="gxh_chart_line"></canvas></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="gxh_panel">
+          <div class="gxh_panel-hd">热销 Top 5 <small>按已拼件数排序</small></div>
+          <table class="gxh_table">
+            <thead>
+              <tr>
+                <th style="width:48px">#</th>
+                <th>商品</th>
+                <th style="width:110px">价格</th>
+                <th style="width:150px">已拼件数</th>
+              </tr>
+            </thead>
+            <tbody id="gxh_top_goods"></tbody>
+          </table>
+        </section>
+
+        <section class="gxh_panel">
+          <div class="gxh_panel-hd">最近 AI 调用 <small>留证数据来自 gxh_ai_call_log 表</small></div>
+          <table class="gxh_table">
+            <thead>
+              <tr>
+                <th style="width:160px">时间</th>
+                <th style="width:170px">接口</th>
+                <th style="width:230px">模型</th>
+                <th style="width:160px">用量 / 耗时</th>
+                <th>返回摘要</th>
+              </tr>
+            </thead>
+            <tbody id="gxh_ai_logs"></tbody>
+          </table>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/gxh_config.js"></script>
+  <script src="../js/gxh_common.js"></script>
+  <script src="../js/gxh_chart.js"></script>
+  <script src="../js/gxh_admin.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<!--
+  页面名称：首页（推荐）
+  姓名：gaoxinhe | 学号：24001010223 |
+  时间：2026-12-08 | 大模型：DeepSeek-V4-Flash
+  说明：按拼多多真机首页截图实现：搜索条、频道 Tab、五个快捷入口、百亿补贴四列、猜你喜欢两列。
+-->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>拼多多 - 多多买菜 百亿补贴</title>
+  <link rel="stylesheet" href="fonts/font_f7pxn1abi9u/iconfont.css">
+  <link rel="stylesheet" href="css/pdd.css">
+</head>
+
+<body class="gxh-body">
+  <!-- 搜索条 -->
+  <div class="gxh-search-bar" id="gxh_to_search">
+    <div class="gxh-search-input-wrap">
+      <span class="gxh-search-icon">🔍</span>
+      <span class="gxh-search-text">狗狗过冬神器农村 <span class="gxh-hot">🔥</span></span>
+    </div>
+  </div>
+
+  <!-- 频道 Tab -->
+  <nav class="gxh-tab-nav">
+    <ul>
+      <li class="gxh-active">推荐</li>
+      <li>食品</li>
+      <li>百货</li>
+      <li>男装</li>
+      <li>鞋包</li>
+      <li>水果</li>
+      <li>医药</li>
+      <li>家纺</li>
+    </ul>
+  </nav>
+
+  <!-- 五个快捷入口 -->
+  <div class="gxh-icon-nav">
+    <div class="gxh-icon-item">
+      <div class="gxh-icon-badge gxh-ic1"><em>秒</em><sup>抢</sup></div>
+      <span>限时秒杀</span>
+    </div>
+    <div class="gxh-icon-item">
+      <div class="gxh-icon-badge gxh-ic2">🥕</div>
+      <span>多多买菜</span>
+    </div>
+    <div class="gxh-icon-item">
+      <div class="gxh-icon-badge gxh-ic3"><em>领</em></div>
+      <span>现金大转盘</span>
+    </div>
+    <div class="gxh-icon-item">
+      <div class="gxh-icon-badge gxh-ic4"><em>0.99</em><sup class="gxh-sup-org">元</sup></div>
+      <span>9块9特卖</span>
+    </div>
+    <div class="gxh-icon-item">
+      <div class="gxh-icon-badge gxh-ic5"><em>潮</em><sup class="gxh-sup-org">¥</sup></div>
+      <span>其他</span>
+    </div>
+  </div>
+
+  <!-- 百亿补贴 -->
+  <div class="gxh-section-title">
+    <span class="gxh-title-left"><small>¥</small>百亿补贴</span>
+    <span class="gxh-more">官方补贴 · 100%正品 ›</span>
+  </div>
+
+  <div class="gxh-goods-row4">
+    <div class="gxh-goods-item4">
+      <img src="images/p-monitor.jpg" alt="显示器">
+      <p class="gxh-goods-price4">¥489</p>
+    </div>
+    <div class="gxh-goods-item4">
+      <img src="images/p-box.jpg" alt="收纳箱">
+      <p class="gxh-goods-price4">¥28.3</p>
+    </div>
+    <div class="gxh-goods-item4">
+      <img src="images/p-cup.jpg" alt="水杯">
+      <p class="gxh-goods-price4">¥3.48</p>
+    </div>
+    <div class="gxh-goods-item4">
+      <img src="images/p-gold.jpg" alt="金条">
+      <p class="gxh-goods-price4">¥96800</p>
+    </div>
+  </div>
+
+  <!-- 猜你喜欢 -->
+  <div class="gxh-goods-container">
+    <div class="gxh-goods-item">
+      <a href="detail.html?id=G2001">
+        <img src="images/p-cushion.jpg" alt="腰靠">
+        <div class="gxh-goods-info">
+          <p class="gxh-goods-name">腰靠办公室座椅靠背垫护腰久坐神器</p>
+          <div class="gxh-goods-tag">9.9万人好评 <em>已包邮</em></div>
+          <div class="gxh-price-row">
+            <span class="gxh-price-label">大促价</span>
+            <span class="gxh-price-now"><small>¥</small>8.47</span>
+          </div>
+          <p class="gxh-price-sold">已抢14万+件</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="gxh-goods-item">
+      <a href="detail.html?id=G2002">
+        <img src="images/p-slipper.jpg" alt="棉拖鞋">
+        <div class="gxh-goods-info">
+          <p class="gxh-goods-name">棉拖鞋男款冬季厚底防滑保暖家用居家鞋</p>
+          <div class="gxh-goods-tag">限时优惠<em>0.5元</em></div>
+          <div class="gxh-price-row">
+            <span class="gxh-price-label">券后</span>
+            <span class="gxh-price-now"><small>¥</small>17.3</span>
+          </div>
+          <p class="gxh-price-sold">本店已拼900万+件</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="gxh-goods-item">
+      <a href="detail.html?id=G2003">
+        <img src="images/p-oatmeal.jpg" alt="燕麦片">
+        <div class="gxh-goods-info">
+          <p class="gxh-goods-name">西麦牛奶燕麦片 杯装即食早餐冲饮</p>
+          <div class="gxh-goods-tag">高钙营养 <em>已包邮</em></div>
+          <div class="gxh-price-row">
+            <span class="gxh-price-label">券后</span>
+            <span class="gxh-price-now"><small>¥</small>19.9</span>
+          </div>
+          <p class="gxh-price-sold">本店已拼120万+件</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="gxh-goods-item">
+      <a href="detail.html?id=G1005">
+        <img src="images/p-dogbed.jpg" alt="狗窝">
+        <div class="gxh-goods-info">
+          <p class="gxh-goods-name">狗狗过冬神器 农村土狗加厚狗窝可拆洗</p>
+          <div class="gxh-goods-tag">冬季爆款 <em>可拆洗</em></div>
+          <div class="gxh-price-row">
+            <span class="gxh-price-label">限1件</span>
+            <span class="gxh-price-now"><small>¥</small>45</span>
+          </div>
+          <p class="gxh-price-sold">已拼2.3万件</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="gxh-goods-item">
+      <a href="detail.html?id=G1006">
+        <img src="images/p-fish.jpg" alt="小鱼干">
+        <div class="gxh-goods-info">
+          <p class="gxh-goods-name">劲仔小鱼干 香辣味 20 包整箱宿舍屯粮</p>
+          <div class="gxh-goods-tag">宿舍屯粮 <em>独立小包</em></div>
+          <div class="gxh-price-row">
+            <span class="gxh-price-label">券后</span>
+            <span class="gxh-price-now"><small>¥</small>19.9</span>
+          </div>
+          <p class="gxh-price-sold">已拼5.6万件</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="gxh-goods-item">
+      <a href="detail.html?id=G1004">
+        <img src="images/p-seat.jpg" alt="坐垫">
+        <div class="gxh-goods-info">
+          <p class="gxh-goods-name">椅子坐垫加厚 记忆棉办公室久坐不累</p>
+          <div class="gxh-goods-tag">久坐不累 <em>可拆洗</em></div>
+          <div class="gxh-price-row">
+            <span class="gxh-price-label">券后</span>
+            <span class="gxh-price-now"><small>¥</small>39.9</span>
+          </div>
+          <p class="gxh-price-sold">已拼8642件</p>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 底部导航 -->
+  <footer class="gxh-bottom-nav">
+    <ul>
+      <li class="gxh-active"><i class="iconfont icon-shouye"></i><div>首页</div></li>
+      <li class="gxh-nav-badge"><i class="iconfont icon-a-duoduoshipintab"></i><div>多多视频</div><span>8</span></li>
+      <li><div class="gxh-nav-1212">12.12</div><div>点我领券</div></li>
+      <li class="gxh-nav-badge"><i class="iconfont icon-liaotianjilu"></i><div>聊天</div><span>99+</span></li>
+      <li><i class="iconfont icon-gerenzhongxin-zhihui"></i><div>个人中心</div></li>
+    </ul>
+  </footer>
+
+  <script src="js/gxh_nav.js"></script>
+</body>
+
+</html>

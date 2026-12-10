@@ -1,0 +1,14 @@
+# 构建镜像时排除的内容，避免把本地垃圾和密钥打进容器
+node_modules
+backend/.env
+backend/logs
+backend/data
+shots
+tools
+*.log
+*.docx
+~$*
+.git
+.gitignore
+Dockerfile
+.dockerignore

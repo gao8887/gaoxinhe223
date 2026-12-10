@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<!--
+  页面名称：后台登录（admin/login.html）
+  姓名：gaoxinhe | 学号：24001010223 |
+  时间：2026-12-09 | 大模型：DeepSeek-V4-Flash
+  说明：后台管理使用账号密码登录（前台是拼多多微信登录页，两者分开）。登录成功后 token 存 localStorage，
+        跳转仪表盘；未登录访问后台任一页面会被 gxh_admin.js 拦回本页。
+-->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>后台登录｜拼多多 · AI 导购</title>
+  <link rel="stylesheet" href="../css/gxh_admin.css">
+  <style>
+    body { background: #1f2430; }
+    .gxh-login-wrap {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .gxh-login-card {
+      width: 360px;
+      background: #fff;
+      border-radius: 12px;
+      padding: 30px 28px 26px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .35);
+    }
+    .gxh-login-card h1 { font-size: 19px; margin-bottom: 6px; }
+    .gxh-login-card p.sub { font-size: 12px; color: #8892a4; margin-bottom: 20px; }
+    .gxh-login-card label { display: block; font-size: 12px; color: #66708a; margin: 12px 0 5px; }
+    .gxh-login-card input {
+      width: 100%;
+    }
+    .gxh-login-card button {
+      width: 100%;
+      height: 40px;
+      margin-top: 20px;
+      border: 0;
+      border-radius: 8px;
+      background: #e02e24;
+      color: #fff;
+      font-size: 15px;
+      font-family: inherit;
+      cursor: pointer;
+    }
+    .gxh-login-card button:disabled { opacity: .6; cursor: not-allowed; }
+    .gxh-login-err { min-height: 16px; margin-top: 10px; font-size: 12px; color: #e02e24; }
+    .gxh-login-tip {
+      margin-top: 16px;
+      padding: 10px 12px;
+      background: #fff8f6;
+      border: 1px dashed #ffd9d5;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.9;
+      color: #8a6a63;
+    }
+    .gxh-login-tip b { color: #e02e24; }
+  </style>
+</head>
+
+<body class="gxh_admin">
+  <div class="gxh-login-wrap">
+    <form class="gxh-login-card" id="gxh_admin_login">
+      <h1>商家后台登录</h1>
+      <p class="sub">拼多多 · AI 导购　数据看板 / 商品 / 分类 / 用户管理</p>
+
+      <label for="gxh_u">管理员账号</label>
+      <input type="text" id="gxh_u" value="gxh_admin" autocomplete="username">
+
+      <label for="gxh_p">密码</label>
+      <input type="password" id="gxh_p" value="" placeholder="请输入密码" autocomplete="current-password">
+
+      <button type="submit" id="gxh_submit">登 录</button>
+      <p class="gxh-login-err" id="gxh_err"></p>
+
+      <div class="gxh-login-tip">
+        <b>演示账号</b><br>
+        管理员：gxh_admin / Gxh@2026<br>
+        普通用户：gxh_gaoxinhe / Gxh@123456（无后台权限）
+      </div>
+    </form>
+  </div>
+
+  <script src="../js/gxh_config.js"></script>
+  <script src="../js/gxh_common.js"></script>
+  <script>
+    const form = document.getElementById('gxh_admin_login');
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      const username = document.getElementById('gxh_u').value.trim();
+      const password = document.getElementById('gxh_p').value;
+      const err = document.getElementById('gxh_err');
+      const btn = document.getElementById('gxh_submit');
+      err.textContent = '';
+      if (!username || !password) { err.textContent = '请输入账号与密码'; return; }
+
+      btn.disabled = true;
+      btn.textContent = '登录中…';
+      try {
+        const data = await gxh_request('POST', '/auth/login', { username, password });
+        if (data.user.role !== 'admin') {
+          err.textContent = '该账号不是管理员，无法进入后台';
+          btn.disabled = false;
+          btn.textContent = '登 录';
+          return;
+        }
+        gxh_setLogin(data.token, data.user);
+        console.log('[后台登录] 成功：', data.user.username);
+        location.href = 'index.html';
+      } catch (ex) {
+        err.textContent = ex.message;
+        btn.disabled = false;
+        btn.textContent = '登 录';
+      }
+    });
+    console.log('[后台登录页] 就绪，演示账号 gxh_admin / Gxh@2026');
+  </script>
+</body>
+
+</html>

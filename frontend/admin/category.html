@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<!--
+   姓名：gaoxinhe | 学号：24001010223 |
+   时间：2026-12-07 | 大模型：DeepSeek-V4-Flash |
+=============================================================================
+  页面名称：后台 · 分类管理（admin/category.html）
+  功能简介：分类列表（含每个分类下的商品数量）、搜索、分页、新增 / 编辑、删除；
+            分类下仍有商品时后端会拒绝删除，避免前台出现无归属商品。
+=============================================================================
+-->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>分类管理｜拼多多 · AI 导购 商家后台</title>
+  <link rel="stylesheet" href="../css/gxh_admin.css">
+</head>
+
+<body class="gxh_admin" data-page="category">
+  <div class="gxh_layout">
+    <aside class="gxh_side" id="gxh_side"></aside>
+
+    <div class="gxh_main">
+      <header class="gxh_admin-top">
+        <h1 id="gxh_page_title">分类管理</h1>
+        <span class="gxh_crumb" id="gxh_page_crumb"></span>
+        <div class="gxh_who" id="gxh_who"></div>
+      </header>
+
+      <main class="gxh_admin-body">
+        <section class="gxh_panel" style="margin-top:0">
+          <div class="gxh_toolbar">
+            <input type="text" class="gxh_search" id="gxh_cat_search" placeholder="搜索分类名称">
+            <button class="gxh_btn-sm" id="gxh_cat_btn">搜索</button>
+            <span class="gxh_spacer"></span>
+            <button class="gxh_btn-sm gxh_primary" id="gxh_cat_add">+ 新增分类</button>
+          </div>
+
+          <table class="gxh_table">
+            <thead>
+              <tr>
+                <th style="width:64px">图标</th>
+                <th>分类名称</th>
+                <th style="width:100px">商品数</th>
+                <th style="width:80px">排序</th>
+                <th style="width:80px">状态</th>
+                <th style="width:170px">创建时间</th>
+                <th style="width:120px">操作</th>
+              </tr>
+            </thead>
+            <tbody id="gxh_cat_table"></tbody>
+          </table>
+
+          <div class="gxh_pager2" id="gxh_cat_pager"></div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="../js/gxh_config.js"></script>
+  <script src="../js/gxh_common.js"></script>
+  <script src="../js/gxh_admin.js"></script>
+</body>
+
+</html>
