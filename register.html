@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<!--
+  页面名称：注册
+  姓名：gaoxinhe | 学号：24001010223 |
+  时间：2026-12-08 | 大模型：DeepSeek-V4-Flash
+  说明：用户注册表单，调用 /api/auth/register；
+        前端实时校验 + 图形验证码 + 后端 scrypt 加盐入库；
+        注册成功直接签发 token 并跳转到个人中心。
+-->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>注册 - 拼多多</title>
+  <link rel="stylesheet" href="css/pdd.css">
+</head>
+
+<body class="gxh-auth-page">
+  <div class="gxh-auth-header">
+    <a class="gxh-auth-back" href="login.html">←</a>
+  </div>
+
+  <div class="gxh-auth-brand">
+    <div class="gxh-logo-mark">拼</div>
+    <div class="gxh-logo-text">拼多多</div>
+    <p>注册新账号</p>
+  </div>
+
+  <form class="gxh-form" id="gxhRegForm" autocomplete="off">
+    <div class="gxh-form-row">
+      <span class="gxh-form-label">用户名</span>
+      <input class="gxh-form-input" id="gxh_username" type="text" placeholder="4~16 位，字母开头" maxlength="16">
+    </div>
+
+    <div class="gxh-form-row">
+      <span class="gxh-form-label">昵称</span>
+      <input class="gxh-form-input" id="gxh_nickname" type="text" placeholder="2~12 个字符，显示给他人" maxlength="12">
+    </div>
+
+    <div class="gxh-form-row">
+      <span class="gxh-form-label">密码</span>
+      <input class="gxh-form-input" id="gxh_password" type="password" placeholder="6~20 位，需含字母与数字" maxlength="20">
+      <span class="gxh-form-eye" data-target="gxh_password">👁</span>
+    </div>
+
+    <div class="gxh-form-row">
+      <span class="gxh-form-label">确认密码</span>
+      <input class="gxh-form-input" id="gxh_password2" type="password" placeholder="请再次输入密码" maxlength="20">
+      <span class="gxh-form-eye" data-target="gxh_password2">👁</span>
+    </div>
+
+    <div class="gxh-form-row">
+      <span class="gxh-form-label">验证码</span>
+      <div class="gxh-form-captcha" style="flex:1">
+        <input class="gxh-form-input" id="gxh_captcha" type="text" placeholder="请输入验证码" maxlength="4">
+        <div id="gxh_captcha_svg" title="点击刷新"></div>
+      </div>
+    </div>
+
+    <div class="gxh-form-tip" id="gxhFormTip"></div>
+
+    <button class="gxh-form-btn" id="gxhRegBtn" type="submit">注 册</button>
+
+    <div class="gxh-form-sub">
+      <span style="color:#bbb;font-size:12px">注册即自动登录</span>
+      <a href="login.html">已有账号？去登录</a>
+    </div>
+
+    <label class="gxh-form-agree">
+      <input type="checkbox" id="gxhAgree" checked>
+      注册即同意 <a href="#">服务协议</a> 与 <a href="#">隐私政策</a>
+    </label>
+  </form>
+
+  <script src="js/gxh_config.js"></script>
+  <script src="js/gxh_common.js"></script>
+  <script>
+    const GXH_API_BASE = (window.GXH_API_BASE || '') + '/api';
+
+    const inpUser = document.getElementById('gxh_username');
+    const inpNick = document.getElementById('gxh_nickname');
+    const inpPwd = document.getElementById('gxh_password');
+    const inpPwd2 = document.getElementById('gxh_password2');
+    const inpCaptcha = document.getElementById('gxh_captcha');
+    const captchaSvg = document.getElementById('gxh_captcha_svg');
+    const tip = document.getElementById('gxhFormTip');
+    const btn = document.getElementById('gxhRegBtn');
+    const agree = document.getElementById('gxhAgree');
+
+    let captchaId = '';
+
+    function setTip(msg) {
+      tip.textContent = msg || '';
+    }
+
+    async function loadCaptcha() {
+      try {
+        const resp = await fetch(GXH_API_BASE + '/auth/captcha');
+        const json = await resp.json();
+        if (json.code === 0) {
+          captchaId = json.data.id;
+          captchaSvg.innerHTML = json.data.svg;
+        }
+      } catch (e) {
+        console.error('[验证码] 加载失败', e);
+      }
+    }
+
+    captchaSvg.addEventListener('click', loadCaptcha);
+
+    document.querySelectorAll('[data-target]').forEach(el => {
+      el.addEventListener('click', () => {
+        const target = document.getElementById(el.dataset.target);
+        if (target.type === 'password') {
+          target.type = 'text';
+          el.textContent = '🙈';
+        } else {
+          target.type = 'password';
+          el.textContent = '👁';
+        }
+      });
+    });
+
+    function validate() {
+      const u = inpUser.value.trim();
+      const n = inpNick.value.trim();
+      const p = inpPwd.value;
+      const p2 = inpPwd2.value;
+      const c = inpCaptcha.value.trim();
+
+      if (!/^[A-Za-z][A-Za-z0-9_]{3,15}$/.test(u)) {
+        setTip('用户名需为 4~16 位字母、数字或下划线，且以字母开头'); return false;
+      }
+      if (n.length < 2 || n.length > 12) {
+        setTip('昵称长度需为 2~12 个字符'); return false;
+      }
+      if (!/^(?=.*[A-Za-z])(?=.*\d)[A-Za-z\d_@.\-]{6,20}$/.test(p)) {
+        setTip('密码需 6~20 位，且同时包含字母与数字'); return false;
+      }
+      if (p !== p2) {
+        setTip('两次输入的密码不一致'); return false;
+      }
+      if (!c) {
+        setTip('请输入图形验证码'); return false;
+      }
+      if (!agree.checked) {
+        setTip('请先阅读并同意服务协议'); return false;
+      }
+      setTip('');
+      return true;
+    }
+
+    document.getElementById('gxhRegForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!validate()) return;
+
+      btn.disabled = true;
+      btn.textContent = '注册中…';
+
+      try {
+        const resp = await fetch(GXH_API_BASE + '/auth/register', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            username: inpUser.value.trim(),
+            nickname: inpNick.value.trim(),
+            password: inpPwd.value,
+            password2: inpPwd2.value,
+            captchaId: captchaId,
+            captcha: inpCaptcha.value.trim()
+          })
+        });
+        const json = await resp.json();
+        console.log('[注册] 返回:', json);
+
+        if (json.code !== 0) {
+          setTip(json.msg || '注册失败');
+          btn.disabled = false;
+          btn.textContent = '注 册';
+          loadCaptcha();
+          return;
+        }
+
+        gxh_setLogin(json.data.token, json.data.user, true);
+        gxh_toast('注册成功，欢迎加入！');
+        setTimeout(() => { location.href = 'profile.html'; }, 600);
+      } catch (err) {
+        console.error('[注册] 网络异常', err);
+        setTip('网络异常，请重试');
+        btn.disabled = false;
+        btn.textContent = '注 册';
+        loadCaptcha();
+      }
+    });
+
+    loadCaptcha();
+  </script>
+</body>
+
+</html>

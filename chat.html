@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<!--
+  页面名称：聊天（消息）
+  姓名：gaoxinhe | 学号：24001010223 |
+  时间：2026-12-08 | 大模型：DeepSeek-V4-Flash
+  说明：按拼多多真机聊天页截图实现：专属福利横条、物流助手与交易通知两条会话、
+        折叠提示与一键已读、下方商品推荐。
+-->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>聊天 - 拼多多</title>
+  <link rel="stylesheet" href="fonts/font_f7pxn1abi9u/iconfont.css">
+  <link rel="stylesheet" href="css/pdd.css">
+</head>
+
+<body class="gxh-body">
+  <div class="gxh-chat-header">
+    <a class="gxh-back" href="index.html">‹</a>
+    聊天
+  </div>
+
+  <!-- 专属福利 -->
+  <div class="gxh-chat-promo">
+    <i>🧧</i>
+    <div class="gxh-cp-text">
+      <b>专属福利 低至5折！</b>
+      <p>幸运低价 限时1小时</p>
+    </div>
+    <button id="gxh_free">免费砸</button>
+  </div>
+
+  <!-- 会话列表 -->
+  <div class="gxh-chat-item">
+    <div class="gxh-chat-avatar gxh-av-log">🚚</div>
+    <div class="gxh-chat-content">
+      <div class="gxh-chat-title-row">
+        <span class="gxh-chat-name">物流助手</span>
+        <span class="gxh-chat-official">官方</span>
+        <span class="gxh-chat-time">16:17</span>
+      </div>
+      <div class="gxh-chat-desc">您的商品已存放至菜鸟驿站代收点…</div>
+    </div>
+    <span class="gxh-chat-badge">99+</span>
+  </div>
+
+  <div class="gxh-chat-item">
+    <div class="gxh-chat-avatar gxh-av-pay">🧾</div>
+    <div class="gxh-chat-content">
+      <div class="gxh-chat-title-row">
+        <span class="gxh-chat-name">交易通知</span>
+        <span class="gxh-chat-official">官方</span>
+        <span class="gxh-chat-time">星期五</span>
+      </div>
+      <div class="gxh-chat-desc">恭喜您购买成功，收货地址为辽宁…</div>
+    </div>
+    <span class="gxh-chat-badge">99+</span>
+  </div>
+
+  <!-- 折叠提示 -->
+  <div class="gxh-fold-tip">
+    <span>🔔</span>
+    <span>已折叠3天前的消息</span>
+    <span class="gxh-fold-act" id="gxh_read_all">一键已读</span>
+    <span style="margin-left:auto;color:#bbb">⌄</span>
+    <span class="gxh-fold-count">39</span>
+  </div>
+
+  <!-- 商品推荐 -->
+  <div class="gxh-goods-container" style="padding-top:10px">
+    <div class="gxh-goods-item">
+      <a href="detail.html?id=G3011">
+        <img src="images/p-gpu.jpg" alt="显卡">
+        <div class="gxh-goods-info">
+          <p class="gxh-goods-name">【品牌忆捷 旗舰店】RTX3050 独立显卡</p>
+          <div class="gxh-goods-tag">首件立减600元 <em>顺丰包邮</em></div>
+          <div class="gxh-price-row">
+            <span class="gxh-price-label">限1件</span>
+            <span class="gxh-price-now"><small>¥</small>5598</span>
+          </div>
+        </div>
+      </a>
+    </div>
+
+    <div class="gxh-goods-item">
+      <a href="detail.html?id=G3012">
+        <img src="images/p-hook.jpg" alt="挂钩">
+        <div class="gxh-goods-info">
+          <p class="gxh-goods-name">【50个】清仓处理加大挂钩家用免打孔</p>
+          <div class="gxh-goods-tag">已包邮 <em>先用后付</em></div>
+          <div class="gxh-price-row">
+            <span class="gxh-price-now"><small>¥</small>1.01</span>
+          </div>
+          <p class="gxh-price-sold">本店已拼500万+件</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="gxh-goods-item">
+      <a href="detail.html?id=G1003">
+        <img src="images/p-purifier.jpg" alt="净水器">
+        <div class="gxh-goods-info">
+          <p class="gxh-goods-name">小型净水器 小巧机身 安装不占地</p>
+          <div class="gxh-goods-tag">超国家一级水效 <em>含安装</em></div>
+          <div class="gxh-price-row">
+            <span class="gxh-price-now"><small>¥</small>299</span>
+          </div>
+          <p class="gxh-price-sold">已拼2356件</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="gxh-goods-item">
+      <a href="detail.html?id=G1022">
+        <img src="images/p-game.jpg" alt="代打">
+        <div class="gxh-goods-info">
+          <p class="gxh-goods-name">王者代打 上分套餐 秒接单不满意退</p>
+          <div class="gxh-goods-tag">即时服务 <em>不满意退</em></div>
+          <div class="gxh-price-row">
+            <span class="gxh-price-now"><small>¥</small>20</span>
+          </div>
+          <p class="gxh-price-sold">已拼7654件</p>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 底部导航 -->
+  <footer class="gxh-bottom-nav">
+    <ul>
+      <li><i class="iconfont icon-shouye"></i><div>首页</div></li>
+      <li class="gxh-nav-badge"><i class="iconfont icon-a-duoduoshipintab"></i><div>多多视频</div><span>8</span></li>
+      <li><div class="gxh-nav-1212">12.12</div><div>点我领券</div></li>
+      <li class="gxh-nav-badge gxh-active"><i class="iconfont icon-liaotianjilu"></i><div>聊天</div><span>99+</span></li>
+      <li><i class="iconfont icon-gerenzhongxin-zhihui"></i><div>个人中心</div></li>
+    </ul>
+  </footer>
+
+  <script src="js/gxh_nav.js"></script>
+  <script>
+    // 免费砸按钮
+    document.getElementById('gxh_free').addEventListener('click', () => {
+      gxhToast('已参与砸金蛋，最低5折');
+    });
+    // 一键已读
+    document.getElementById('gxh_read_all').addEventListener('click', () => {
+      document.querySelectorAll('.gxh-chat-badge, .gxh-fold-count').forEach(b => { b.style.display = 'none'; });
+      console.log('[聊天] 已把所有会话标记为已读');
+      gxhToast('已全部标记为已读');
+    });
+    console.log('[聊天] 会话 2 条，未读 99+，折叠消息 39 条');
+  </script>
+</body>
+
+</html>
