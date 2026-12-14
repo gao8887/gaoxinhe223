@@ -1,0 +1,442 @@
+/* =========================================================================
+ * 姓名：gaoxinhe | 学号：24001010223 |
+ * 时间：2026-12-07 | 大模型：DeepSeek-V4-Flash |
+   gxh_admin.css —— 后台管理样式
+   说明：后台为桌面端布局（左侧导航 + 右侧内容），与前台共用同一套配色；
+         全部原生 CSS，无 UI 框架、无 CDN 资源。
+   ========================================================================= */
+
+:root {
+  --adm-red: #e02e24;
+  --adm-bg: #f4f6fa;
+  --adm-line: #eceff4;
+  --adm-text: #1f2430;
+  --adm-sub: #66708a;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body.gxh_admin {
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  font-size: 14px;
+  color: var(--adm-text);
+  background: var(--adm-bg);
+}
+
+a { color: inherit; text-decoration: none; }
+
+/* ---------- 布局 ---------- */
+.gxh_layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.gxh_side {
+  width: 200px;
+  flex-shrink: 0;
+  background: #1f2430;
+  color: #c9d1e0;
+  display: flex;
+  flex-direction: column;
+}
+
+.gxh_side .gxh_logo {
+  padding: 20px 20px 16px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.4;
+  border-bottom: 1px solid rgba(255, 255, 255, .08);
+}
+
+.gxh_side .gxh_logo small {
+  display: block;
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 400;
+  color: #8d97ad;
+}
+
+.gxh_side nav { padding: 10px 0; flex: 1; }
+
+.gxh_side nav a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 20px;
+  font-size: 14px;
+  color: #c9d1e0;
+  transition: background .2s ease, color .2s ease;
+}
+
+.gxh_side nav a:hover { background: rgba(255, 255, 255, .06); color: #fff; }
+
+.gxh_side nav a.gxh_on {
+  background: linear-gradient(90deg, var(--adm-red), #f0603a);
+  color: #fff;
+  font-weight: 600;
+}
+
+.gxh_side nav a i { font-style: normal; font-size: 16px; width: 18px; text-align: center; }
+
+.gxh_side .gxh_side-foot {
+  padding: 14px 20px;
+  font-size: 11px;
+  color: #7b8497;
+  border-top: 1px solid rgba(255, 255, 255, .08);
+  line-height: 1.7;
+}
+
+.gxh_main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.gxh_admin-top {
+  height: 58px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 22px;
+  background: #fff;
+  border-bottom: 1px solid var(--adm-line);
+}
+
+.gxh_admin-top h1 { font-size: 16px; font-weight: 600; }
+
+.gxh_admin-top .gxh_crumb { font-size: 12px; color: var(--adm-sub); }
+
+.gxh_admin-top .gxh_who {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 13px;
+  color: var(--adm-sub);
+}
+
+.gxh_admin-top .gxh_who b { color: var(--adm-text); font-weight: 600; }
+
+.gxh_admin-top .gxh_who a {
+  padding: 5px 10px;
+  border: 1px solid #dfe3ec;
+  border-radius: 6px;
+  font-size: 12px;
+  color: var(--adm-sub);
+}
+
+.gxh_admin-body { padding: 18px 22px 34px; }
+
+/* ---------- 统计卡片 ---------- */
+.gxh_cards {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.gxh_card {
+  position: relative;
+  padding: 16px 18px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(20, 30, 60, .05);
+  overflow: hidden;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.gxh_card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 22px rgba(20, 30, 60, .1);
+}
+
+.gxh_card::after {
+  content: "";
+  position: absolute;
+  right: -18px;
+  top: -18px;
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffe4e0, #ffe9f3);
+  opacity: .7;
+}
+
+.gxh_card .gxh_k { font-size: 13px; color: var(--adm-sub); }
+
+.gxh_card .gxh_v {
+  margin-top: 6px;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--adm-text);
+  position: relative;
+  z-index: 1;
+}
+
+.gxh_card .gxh_d { margin-top: 4px; font-size: 12px; color: #2f8f5b; }
+
+/* ---------- 面板 ---------- */
+.gxh_panel {
+  margin-top: 16px;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 2px 10px rgba(20, 30, 60, .05);
+  overflow: hidden;
+}
+
+.gxh_panel-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 14px 18px;
+  border-bottom: 1px solid #f0f2f6;
+  font-weight: 600;
+}
+
+.gxh_panel-hd small { font-weight: 400; font-size: 12px; color: var(--adm-sub); }
+
+.gxh_panel-bd { padding: 16px 18px; }
+
+.gxh_chart-row {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 16px;
+}
+
+.gxh_chart-box { position: relative; width: 100%; height: 250px; }
+
+.gxh_chart-box canvas { width: 100%; height: 100%; display: block; }
+
+/* ---------- 工具栏 ---------- */
+.gxh_toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border-bottom: 1px solid #f0f2f6;
+}
+
+.gxh_toolbar .gxh_spacer { flex: 1; }
+
+.gxh_admin input[type="text"],
+.gxh_admin input[type="number"],
+.gxh_admin select,
+.gxh_admin textarea {
+  height: 34px;
+  padding: 0 10px;
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--adm-text);
+  border: 1px solid #dfe3ec;
+  border-radius: 7px;
+  outline: none;
+  background: #fff;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+
+.gxh_admin textarea {
+  height: auto;
+  padding: 8px 10px;
+  line-height: 1.6;
+  resize: vertical;
+}
+
+.gxh_admin input:focus,
+.gxh_admin select:focus,
+.gxh_admin textarea:focus {
+  border-color: var(--adm-red);
+  box-shadow: 0 0 0 3px rgba(224, 46, 36, .08);
+}
+
+.gxh_admin input[type="text"].gxh_search { width: 220px; }
+
+/* ---------- 按钮 ---------- */
+.gxh_btn-sm {
+  height: 32px;
+  padding: 0 13px;
+  font-size: 13px;
+  font-family: inherit;
+  color: var(--adm-text);
+  background: #fff;
+  border: 1px solid #dfe3ec;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all .2s ease;
+}
+
+.gxh_btn-sm:hover { border-color: #c9d0de; background: #fafbff; }
+
+.gxh_btn-sm.gxh_primary {
+  color: #fff;
+  background: var(--adm-red);
+  border-color: var(--adm-red);
+  box-shadow: 0 4px 12px rgba(224, 46, 36, .2);
+}
+
+.gxh_btn-sm.gxh_primary:hover { background: #c92820; }
+
+.gxh_btn-sm.gxh_danger { color: var(--adm-red); border-color: #ffd9d5; }
+
+.gxh_btn-sm.gxh_danger:hover { background: #fff3f2; }
+
+.gxh_btn-sm:disabled { opacity: .55; cursor: not-allowed; }
+
+/* ---------- 表格 ---------- */
+.gxh_table { width: 100%; border-collapse: collapse; font-size: 13px; }
+
+.gxh_table th {
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--adm-sub);
+  background: #fafbfd;
+  border-bottom: 1px solid var(--adm-line);
+  white-space: nowrap;
+}
+
+.gxh_table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid #f5f7fb;
+  vertical-align: middle;
+}
+
+.gxh_table tbody tr { transition: background .2s ease; }
+
+.gxh_table tbody tr:hover { background: #fafbff; }
+
+.gxh_table .gxh_thumb {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  background: #fff4f2;
+}
+
+.gxh_table .gxh_name { font-weight: 600; }
+
+.gxh_table .gxh_sub { margin-top: 3px; font-size: 12px; color: var(--adm-sub); }
+
+.gxh_table .gxh_ops { display: flex; gap: 6px; flex-wrap: nowrap; }
+
+.gxh_table .gxh_ops .gxh_btn-sm { white-space: nowrap; padding: 0 11px; }
+
+.gxh_price { color: var(--adm-red); font-weight: 700; }
+
+.gxh_tag {
+  display: inline-block;
+  padding: 1px 9px;
+  font-size: 12px;
+  border-radius: 10px;
+  white-space: nowrap;
+}
+
+.gxh_tag.gxh_on { color: #2f8f5b; background: #e8f8ef; }
+
+.gxh_tag.gxh_off { color: var(--adm-red); background: #fdecec; }
+
+.gxh_tag.gxh_role { color: #2b6cff; background: #eaf1ff; }
+
+/* ---------- 分页 ---------- */
+.gxh_pager2 {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  padding: 12px 18px;
+  font-size: 13px;
+  color: var(--adm-sub);
+}
+
+.gxh_pager2 em { font-style: normal; color: var(--adm-red); font-weight: 600; }
+
+/* ---------- 空状态 ---------- */
+.gxh_empty-tip { padding: 46px 0; text-align: center; color: #98a2b3; font-size: 13px; }
+
+/* ---------- 弹窗 ---------- */
+.gxh_mask {
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(18, 24, 38, .45);
+  backdrop-filter: blur(2px);
+}
+
+.gxh_mask.gxh_show { display: flex; animation: gxhMaskIn .2s ease; }
+
+@keyframes gxhMaskIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.gxh_modal {
+  width: 540px;
+  max-height: 88vh;
+  overflow: auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 24px 60px rgba(10, 20, 40, .28);
+  animation: gxhModalIn .26s cubic-bezier(.34, 1.3, .64, 1);
+}
+
+@keyframes gxhModalIn {
+  from { transform: translateY(14px) scale(.98); opacity: 0; }
+  to { transform: translateY(0) scale(1); opacity: 1; }
+}
+
+.gxh_modal-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  border-bottom: 1px solid #f0f2f6;
+  font-weight: 600;
+}
+
+.gxh_modal-hd .gxh_close {
+  width: 26px;
+  height: 26px;
+  line-height: 24px;
+  text-align: center;
+  border: 0;
+  background: none;
+  font-size: 20px;
+  color: #98a2b3;
+  cursor: pointer;
+}
+
+.gxh_modal-bd {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  padding: 18px 20px;
+}
+
+.gxh_modal-bd .gxh_full { grid-column: 1 / 3; }
+
+.gxh_modal-bd label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 12px;
+  color: var(--adm-sub);
+}
+
+.gxh_modal-bd input,
+.gxh_modal-bd select,
+.gxh_modal-bd textarea { width: 100%; }
+
+.gxh_modal-ft {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 14px 20px;
+  border-top: 1px solid #f0f2f6;
+}

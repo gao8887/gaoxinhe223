@@ -1,0 +1,148 @@
+﻿<!DOCTYPE html>
+<!--
+  页面名称：分类页（百货）
+  姓名：gaoxinhe | 学号：24001010223 |
+  时间：2026-12-08 | 大模型：DeepSeek-V4-Flash
+  说明：按拼多多真机"百货"频道页截图实现：搜索条、频道 Tab、5 列分类图标宫格、
+        排行榜 / 品质优选 横条、两列商品流。
+-->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>百货 - 拼多多</title>
+  <link rel="stylesheet" href="fonts/font_f7pxn1abi9u/iconfont.css">
+  <link rel="stylesheet" href="css/pdd.css">
+</head>
+
+<body class="gxh-body">
+  <!-- 搜索条 -->
+  <div class="gxh-cat-search">
+    <span class="gxh-cat-prefix">商品 ▾</span>
+    <div class="gxh-search-input-wrap" style="cursor:pointer">
+      <span class="gxh-search-text">地毯地垫 <span class="gxh-hot">🔥</span></span>
+      <span class="gxh-search-camera">📷</span>
+    </div>
+  </div>
+
+  <!-- 频道 Tab -->
+  <nav class="gxh-tab-nav">
+    <ul>
+      <li>食品</li>
+      <li>手机</li>
+      <li>男装</li>
+      <li class="gxh-active">百货</li>
+      <li>鞋包</li>
+      <li>水果</li>
+      <li>家纺</li>
+    </ul>
+  </nav>
+
+  <!-- 分类宫格：5 列 15 项 -->
+  <div class="gxh-cat-grid">
+    <div class="gxh-cat-cell"><img src="images/c-household.jpg" alt="日用百货"><span>日用百货</span></div>
+    <div class="gxh-cat-cell"><img src="images/c-tissue.jpg" alt="纸品湿巾"><span>纸品湿巾</span></div>
+    <div class="gxh-cat-cell"><img src="images/c-books.jpg" alt="图书乐器"><span>图书乐器</span></div>
+    <div class="gxh-cat-cell"><img src="images/c-gift.jpg" alt="节庆礼品"><span>节庆礼品</span></div>
+    <div class="gxh-cat-cell"><img src="images/c-storage.jpg" alt="收纳整理"><span>收纳整理</span></div>
+    <div class="gxh-cat-cell"><img src="images/c-stationery.jpg" alt="文具教具"><span>文具教具</span></div>
+    <div class="gxh-cat-cell"><img src="images/c-tableware.jpg" alt="水杯餐具"><span>水杯餐具</span></div>
+    <div class="gxh-cat-cell"><img src="images/c-care.jpg" alt="个人护理"><span>个人护理</span></div>
+    <div class="gxh-cat-cell"><img src="images/c-cleaning.jpg" alt="清洁工具"><span>清洁工具</span></div>
+    <div class="gxh-cat-cell"><img src="images/c-pet.jpg" alt="宠物用品"><span>宠物用品</span></div>
+    <div class="gxh-cat-cell"><img src="images/c-cookware.jpg" alt="厨房烹饪"><span>厨房烹饪</span></div>
+    <div class="gxh-cat-cell"><img src="images/c-kettle.jpg" alt="锅具水壶"><span>锅具水壶</span></div>
+    <div class="gxh-cat-cell"><img src="images/c-laundry.jpg" alt="家庭清洁"><span>家庭清洁</span></div>
+    <div class="gxh-cat-cell"><img src="images/c-flower.jpg" alt="花卉园艺"><span>花卉园艺</span></div>
+    <div class="gxh-cat-cell"><img src="images/c-farm.jpg" alt="畜牧农资"><span>畜牧农资</span></div>
+  </div>
+
+  <!-- 排行榜 / 品质优选 -->
+  <div class="gxh-cat-band">
+    <div>
+      <b>📊 排行榜</b>
+      <p>每日更新</p>
+    </div>
+    <div>
+      <b>品质优选</b>
+      <p>精选好货</p>
+    </div>
+  </div>
+
+  <!-- 商品流 -->
+  <div class="gxh-goods-container">
+    <div class="gxh-goods-item">
+      <a href="detail.html?id=G3001">
+        <img src="images/p-tissue.jpg" alt="纸面巾">
+        <div class="gxh-goods-info">
+          <p class="gxh-goods-name">漫花原生木浆纸面巾 45 包整箱装</p>
+          <div class="gxh-goods-tag">五层厚实 <em>已包邮</em> 先用后付</div>
+          <div class="gxh-price-row">
+            <span class="gxh-price-label">券后</span>
+            <span class="gxh-price-now"><small>¥</small>3.3</span>
+          </div>
+          <p class="gxh-price-sold">疯抢200万+包</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="gxh-goods-item">
+      <a href="detail.html?id=G3002">
+        <img src="images/p-caster.jpg" alt="椅脚套">
+        <div class="gxh-goods-info">
+          <p class="gxh-goods-name">椅子滑轮脚套静音脚垫办公电脑椅滚轮固定器</p>
+          <div class="gxh-goods-tag">静音不刮地 <em>已包邮</em></div>
+          <div class="gxh-price-row">
+            <span class="gxh-price-now"><small>¥</small>5.9</span>
+          </div>
+          <p class="gxh-price-sold">全店总售900万+件</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="gxh-goods-item">
+      <a href="detail.html?id=G3003">
+        <img src="images/p-box.jpg" alt="收纳箱">
+        <div class="gxh-goods-info">
+          <p class="gxh-goods-name">特大号收纳箱 家用衣物棉被整理箱</p>
+          <div class="gxh-goods-tag">加厚耐压 <em>已包邮</em></div>
+          <div class="gxh-price-row">
+            <span class="gxh-price-label gxh-label-org">补贴价</span>
+            <span class="gxh-price-now"><small>¥</small>28.3</span>
+          </div>
+          <p class="gxh-price-sold">已拼46万+件</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="gxh-goods-item">
+      <a href="detail.html?id=G3004">
+        <img src="images/p-cup.jpg" alt="水杯">
+        <div class="gxh-goods-info">
+          <p class="gxh-goods-name">大容量保温杯 316 不锈钢水杯便携</p>
+          <div class="gxh-goods-tag">保温24小时 <em>7天无理由</em></div>
+          <div class="gxh-price-row">
+            <span class="gxh-price-now"><small>¥</small>3.48</span>
+          </div>
+          <p class="gxh-price-sold">已拼180万+件</p>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 底部导航 -->
+  <footer class="gxh-bottom-nav">
+    <ul>
+      <li class="gxh-active"><i class="iconfont icon-shouye"></i><div>首页</div></li>
+      <li class="gxh-nav-badge"><i class="iconfont icon-a-duoduoshipintab"></i><div>多多视频</div><span>8</span></li>
+      <li><div class="gxh-nav-1212">12.12</div><div>点我领券</div></li>
+      <li class="gxh-nav-badge"><i class="iconfont icon-liaotianjilu"></i><div>聊天</div><span>99+</span></li>
+      <li><i class="iconfont icon-gerenzhongxin-zhihui"></i><div>个人中心</div></li>
+    </ul>
+  </footer>
+
+  <script src="js/gxh_nav.js"></script>
+</body>
+
+</html>

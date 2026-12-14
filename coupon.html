@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<!--
+  页面名称：点我领券（12.12 活动页）
+  姓名：gaoxinhe | 学号：24001010223 |
+  时间：2026-12-08 | 大模型：DeepSeek-V4-Flash
+  说明：按拼多多真机 12.12 领券页截图实现：顶部搜索、降价榜 3 列（带第 N 名角标与立减金额）、
+        百亿补贴 6 宫格（品类补贴 + 补贴金额 + 百亿补贴价）、底部导航 12.12 高亮。
+-->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>12.12 点我领券 - 拼多多</title>
+  <link rel="stylesheet" href="fonts/font_f7pxn1abi9u/iconfont.css">
+  <link rel="stylesheet" href="css/pdd.css">
+</head>
+
+<body class="gxh-body">
+  <!-- 顶部搜索 -->
+  <div class="gxh-coupon-search">
+    <div class="gxh-search-input-wrap" id="gxh_coupon_search">
+      <span class="gxh-search-icon">🔍</span>
+      <span class="gxh-search-text">滑轮椅子固定器</span>
+    </div>
+    <button class="gxh-search-submit" id="gxh_coupon_btn">搜索</button>
+    <span class="gxh-more-dots">⋮</span>
+  </div>
+
+  <!-- 降价榜 -->
+  <div class="gxh-sec-head">
+    <h2>降价榜</h2>
+    <span>大促直降 省钱立减</span>
+  </div>
+
+  <div class="gxh-rank-row">
+    <div class="gxh-rank-card">
+      <div class="gxh-rank-img">
+        <img src="images/p-sneaker.jpg" alt="板鞋">
+        <span class="gxh-rank-badge gxh-rank-2">第2名</span>
+      </div>
+      <div class="gxh-rank-body">
+        <p class="gxh-rank-title">蒲田纯原爆款板鞋</p>
+        <p class="gxh-rank-tag">预计后天送达</p>
+        <div class="gxh-rank-price">
+          <div class="gxh-rp-left"><b>¥66.98</b><span>券后</span></div>
+          <div class="gxh-rp-right"><span>立减</span><b>62元</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gxh-rank-card">
+      <div class="gxh-rank-img">
+        <img src="images/p-shampoo.jpg" alt="去屑止痒">
+        <span class="gxh-rank-badge gxh-rank-1">第1名</span>
+      </div>
+      <div class="gxh-rank-body">
+        <p class="gxh-rank-title">【SiFULAND】二硫化硒去屑止痒洗发水</p>
+        <p class="gxh-rank-tag">近126天低价</p>
+        <div class="gxh-rank-price">
+          <div class="gxh-rp-left"><b>¥18.88</b><span>大促价</span></div>
+          <div class="gxh-rp-right"><span>立减</span><b>80元</b></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="gxh-rank-card">
+      <div class="gxh-rank-img">
+        <img src="images/p-chips.jpg" alt="薯片">
+        <span class="gxh-rank-badge gxh-rank-3">第3名</span>
+      </div>
+      <div class="gxh-rank-body">
+        <p class="gxh-rank-title">【乐事】分享薯片 多口味大礼包</p>
+        <p class="gxh-rank-tag">近19天低价</p>
+        <div class="gxh-rank-price">
+          <div class="gxh-rp-left"><b>¥23.89</b><span>券后</span></div>
+          <div class="gxh-rp-right"><span>立减</span><b>34元</b></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 百亿补贴 -->
+  <div class="gxh-sec-head">
+    <h2 class="gxh-sec-bai">百亿补贴</h2>
+    <span>大牌正品 加倍补贴</span>
+  </div>
+
+  <div class="gxh-bai-row">
+    <div class="gxh-bai-card">
+      <img src="images/p-headphone.jpg" alt="数码补贴">
+      <p class="gxh-bai-name">数码补贴</p>
+      <p class="gxh-bai-sub">补贴168元</p>
+      <div class="gxh-bai-foot">
+        <span class="gxh-bai-badge">百亿<br>补贴<em>⚡</em></span>
+        <span class="gxh-bai-price"><small>¥</small>279</span>
+      </div>
+    </div>
+
+    <div class="gxh-bai-card">
+      <img src="images/p-neck.jpg" alt="运动补贴">
+      <p class="gxh-bai-name">运动补贴</p>
+      <p class="gxh-bai-sub">补贴29.01元</p>
+      <div class="gxh-bai-foot">
+        <span class="gxh-bai-badge">百亿<br>补贴<em>⚡</em></span>
+        <span class="gxh-bai-price"><small>¥</small>19.99</span>
+      </div>
+    </div>
+
+    <div class="gxh-bai-card">
+      <img src="images/p-underwear.jpg" alt="服饰补贴">
+      <p class="gxh-bai-name">服饰补贴</p>
+      <p class="gxh-bai-sub">补贴52.23元</p>
+      <div class="gxh-bai-foot">
+        <span class="gxh-bai-badge">百亿<br>补贴<em>⚡</em></span>
+        <span class="gxh-bai-price"><small>¥</small>20.97</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="gxh-bai-row">
+    <div class="gxh-bai-card">
+      <img src="images/p-facewash.jpg" alt="囤货补贴">
+      <p class="gxh-bai-name">囤货补贴</p>
+      <p class="gxh-bai-sub">补贴16.6元</p>
+      <div class="gxh-bai-foot">
+        <span class="gxh-bai-badge">百亿<br>补贴<em>⚡</em></span>
+        <span class="gxh-bai-price"><small>¥</small>21.3</span>
+      </div>
+    </div>
+
+    <div class="gxh-bai-card">
+      <img src="images/p-shampoo.jpg" alt="美丽补贴">
+      <p class="gxh-bai-name">美丽补贴</p>
+      <p class="gxh-bai-sub">补贴18.4元</p>
+      <div class="gxh-bai-foot">
+        <span class="gxh-bai-badge">百亿<br>补贴<em>⚡</em></span>
+        <span class="gxh-bai-price"><small>¥</small>30.6</span>
+      </div>
+    </div>
+
+    <div class="gxh-bai-card">
+      <img src="images/p-protein.jpg" alt="食品补贴">
+      <p class="gxh-bai-name">食品补贴</p>
+      <p class="gxh-bai-sub">补贴93.1元</p>
+      <div class="gxh-bai-foot">
+        <span class="gxh-bai-badge">百亿<br>补贴<em>⚡</em></span>
+        <span class="gxh-bai-price"><small>¥</small>165.9</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 底部导航：12.12 高亮 -->
+  <footer class="gxh-bottom-nav">
+    <ul>
+      <li><i class="iconfont icon-shouye"></i><div>首页</div></li>
+      <li class="gxh-nav-badge"><i class="iconfont icon-a-duoduoshipintab"></i><div>多多视频</div><span>8</span></li>
+      <li class="gxh-active"><div class="gxh-nav-1212">12.12</div><div>点我领券</div></li>
+      <li class="gxh-nav-badge"><i class="iconfont icon-liaotianjilu"></i><div>聊天</div><span>99+</span></li>
+      <li><i class="iconfont icon-gerenzhongxin-zhihui"></i><div>个人中心</div></li>
+    </ul>
+  </footer>
+
+  <script src="js/gxh_nav.js"></script>
+  <script>
+    document.getElementById('gxh_coupon_btn').addEventListener('click', () => {
+      gxhToast('已进入 12.12 领券会场');
+      console.log('[领券页] 点击搜索按钮');
+    });
+    document.getElementById('gxh_coupon_search').addEventListener('click', () => {
+      location.href = 'search.html';
+    });
+    console.log('[领券页] 降价榜 3 条、百亿补贴 6 条');
+  </script>
+</body>
+
+</html>

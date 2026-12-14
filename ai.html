@@ -1,0 +1,74 @@
+<!--
+   姓名：gaoxinhe | 学号：24001010223 |
+   时间：2026-12-06 | 大模型：DeepSeek-V4-Flash |
+=============================================================================
+  页面名称：AI 导购客服（LLM 对话页）
+  功能简介：仿拼多多风格的移动端 AI 客服页，支持多轮对话、商品卡片推荐、
+           结构化 JSON 输出演示；前端只传 messages，API Key 全部留存在后端。
+  使用模型：DeepSeek-V4-Flash（后端通过 SiliconFlow 调用）
+  依赖：css/pdd.css、css/gxh_ai.css、js/gxh_common.js、js/gxh_ai.js
+  后端接口：POST /api/ai/chat（支持 stream）、POST /api/ai/recommend
+=============================================================================
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 导购客服｜高薪和 24001010223</title>
+  <link rel="stylesheet" href="css/pdd.css">
+  <link rel="stylesheet" href="css/gxh_ai.css">
+</head>
+
+<body>
+  <div class="gxh_ai_page">
+    <!-- 顶部栏 -->
+    <header class="gxh_ai_header">
+      <a class="gxh_ai_back" href="index.html" title="返回商城">←</a>
+      <div class="gxh_ai_avatar">🤖</div>
+      <div class="gxh_ai_title_box">
+        <div class="gxh_ai_title">AI 导购客服 · 小拼</div>
+        <div class="gxh_ai_sub" id="gxh_ai_sub">正在读取服务状态…</div>
+      </div>
+      <span class="gxh_mode_badge" id="gxh_mode_badge">检测中</span>
+    </header>
+
+    <!-- 模式切换 -->
+    <div class="gxh_mode_section">
+      <span class="gxh_mode_tab gxh_active" data-mode="chat">💬 智能对话</span>
+      <span class="gxh_mode_tab" data-mode="json">🧩 结构化输出</span>
+      <span class="gxh_mode_hint" id="gxh_mode_hint">多轮上下文 · 商品卡片推荐</span>
+    </div>
+
+    <!-- 消息区 -->
+    <div class="gxh_ai_msgs" id="gxh_ai_msgs"></div>
+
+    <!-- 快捷提问 -->
+    <div class="gxh_quick_row">
+      <button class="gxh_quick_btn" data-q="冬天农村土狗怕冷，有什么保暖的？">🐕 狗狗保暖</button>
+      <button class="gxh_quick_btn" data-q="50元以内的宿舍屯粮推荐">🍜 50元屯粮</button>
+      <button class="gxh_quick_btn" data-q="送男生朋友什么礼物好，预算300">🎁 300元送礼</button>
+      <button class="gxh_quick_btn" data-q="水果哪个划算？">🍊 水果比价</button>
+      <button class="gxh_quick_btn" data-q="一般多久发货？">🚚 发货时效</button>
+    </div>
+
+    <!-- 输入区 -->
+    <div class="gxh_ai_input_area">
+      <div class="gxh_ai_input_row">
+        <textarea class="gxh_ai_input" id="gxh_ai_input" rows="1"
+          placeholder="说需求就行，比如：50元以内的宿舍屯粮（Enter 发送）"></textarea>
+        <button class="gxh_ai_send" id="gxh_ai_send">发送</button>
+      </div>
+      <div class="gxh_ai_footer_tip" id="gxh_ai_tip">
+        🔒 API Key 仅保存在后端 .env，前端只传消息；商品价格与库存以商品库为准
+      </div>
+    </div>
+  </div>
+
+  <script src="js/gxh_config.js"></script>
+  <script src="js/gxh_common.js"></script>
+  <script src="js/gxh_ai.js"></script>
+</body>
+
+</html>

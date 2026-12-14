@@ -1,0 +1,137 @@
+﻿<!DOCTYPE html>
+<!--
+  页面名称：商品详情
+  姓名：gaoxinhe | 学号：24001010223 |
+  时间：2026-12-08 | 大模型：DeepSeek-V4-Flash
+  说明：按拼多多真机详情页截图实现：大图 + 价格区 + 先用后付 + 标题与评价标签 +
+        拼单列表（含倒计时）+ 底部 店铺/收藏/客服/单独购买/发起拼单。
+-->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>椅子滑轮脚套 - 拼多多</title>
+  <link rel="stylesheet" href="fonts/font_f7pxn1abi9u/iconfont.css">
+  <link rel="stylesheet" href="css/pdd.css">
+</head>
+
+<body class="gxh-body" style="padding-bottom:56px">
+  <!-- 主图 -->
+  <div class="gxh-detail-hero">
+    <img src="images/p-caster.jpg" alt="椅子滑轮脚套">
+    <a class="gxh-detail-back" href="index.html">‹</a>
+    <div class="gxh-detail-badges">
+      <span>◎ 滑行不响</span>
+      <span>◎ 拖拉不裂</span>
+      <span>◎ 抬起不掉</span>
+    </div>
+    <div class="gxh-detail-title-bar">
+      <span>滑轮椅脚套</span>
+      <span>毛毡设计 滑行静悄悄</span>
+    </div>
+  </div>
+
+  <!-- 价格区 -->
+  <div class="gxh-detail-price">
+    <div class="gxh-dp-now"><small>¥</small>5.9</div>
+    <div class="gxh-dp-sold">全店总售900万+件</div>
+  </div>
+
+  <div class="gxh-detail-way">
+    <span>✅</span>
+    <span>先用后付 | 支持0元下单，确认收货后再付款</span>
+  </div>
+
+  <h1 class="gxh-detail-name">椅子滑轮脚套静音脚垫办公电脑椅滚轮固定器防滑垫防刮滑轮固定器</h1>
+
+  <div class="gxh-detail-tags">
+    <span><b>142</b>人说“坐着不会乱滑”</span>
+    <span><b>3391</b>人好评</span>
+    <span>回头客<b>111</b>人</span>
+  </div>
+
+  <div class="gxh-detail-group">
+    <span><b>87</b>人在拼，同类好评第5名</span>
+    <span style="margin-left:auto;color:#ccc">›</span>
+  </div>
+
+  <!-- 拼单列表 -->
+  <div class="gxh-group-list">
+    <div class="gxh-group-row">
+      <img src="images/a1.jpg" alt="拼友">
+      <div class="gxh-group-who">
+        <div class="gxh-group-name">叶志宏、潇潇姐</div>
+        <div class="gxh-group-sub"><i>好友推荐后下单</i></div>
+      </div>
+      <div class="gxh-group-time">
+        拼单即将结束
+        <div><b class="gxh-countdown" data-sec="60">00:01:00.0</b></div>
+      </div>
+      <button class="gxh-group-btn">直接拼成</button>
+    </div>
+
+    <div class="gxh-group-row">
+      <img src="images/a1.jpg" alt="拼友">
+      <div class="gxh-group-who">
+        <div class="gxh-group-name">鱼丸不是…、…</div>
+        <div class="gxh-group-sub"><i>已当天发货</i></div>
+      </div>
+      <div class="gxh-group-time">
+        拼单即将结束
+        <div><b class="gxh-countdown" data-sec="1600">00:26:40.1</b></div>
+      </div>
+      <button class="gxh-group-btn">直接拼成</button>
+    </div>
+
+    <div class="gxh-group-row">
+      <img src="images/a1.jpg" alt="拼友">
+      <div class="gxh-group-who">
+        <div class="gxh-group-name">佳艺某人、CAT</div>
+        <div class="gxh-group-sub"><i>已当天发货</i></div>
+      </div>
+      <div class="gxh-group-time">
+        拼单即将结束
+        <div><b class="gxh-countdown" data-sec="51">00:00:51.1</b></div>
+      </div>
+      <button class="gxh-group-btn">直接拼成</button>
+    </div>
+  </div>
+
+  <!-- 底部操作栏 -->
+  <div class="gxh-action-bar">
+    <div class="gxh-action-icon"><i>🏪</i><span>店铺</span></div>
+    <div class="gxh-action-icon"><i>♡</i><span>收藏</span></div>
+    <div class="gxh-action-icon"><i>💬</i><span>客服</span></div>
+    <div class="gxh-action-buy gxh-single">¥6.9<br>单独购买</div>
+    <div class="gxh-action-buy gxh-group">¥5.9<br>发起拼单</div>
+  </div>
+
+  <script src="js/gxh_nav.js"></script>
+  <script>
+    // 拼单倒计时：每秒递减并刷新 mm:ss.d
+    document.querySelectorAll('.gxh-countdown').forEach(el => {
+      let sec = Number(el.dataset.sec);
+      setInterval(() => {
+        sec = sec > 0 ? sec - 1 : 0;
+        const m = String(Math.floor(sec / 60)).padStart(2, '0');
+        const s = String(sec % 60).padStart(2, '0');
+        el.textContent = `00:${m}:${s}.1`;
+      }, 1000);
+    });
+
+    // 收藏与拼单按钮
+    document.querySelectorAll('.gxh-action-icon')[1].addEventListener('click', () => {
+      gxhToast('已收藏该商品');
+    });
+    document.querySelectorAll('.gxh-group-btn').forEach(btn => {
+      btn.addEventListener('click', () => gxhToast('已加入拼单，等待成团'));
+    });
+    document.querySelector('.gxh-action-buy.gxh-group').addEventListener('click', () => {
+      gxhToast('已发起拼单');
+    });
+    console.log('[详情页] 商品：椅子滑轮脚套，¥5.9，87人在拼');
+  </script>
+</body>
+
+</html>

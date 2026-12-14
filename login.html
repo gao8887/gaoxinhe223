@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<!--
+  页面名称：登录（微信登录壳子）
+  姓名：gaoxinhe | 学号：24001010223 |
+  时间：2026-12-08 | 大模型：DeepSeek-V4-Flash
+  说明：按拼多多真机登录页截图实现。
+        右上角"更多"链接到 register.html 注册页；
+        点"微信登录"模拟授权成功，签发 token 后跳 profile.html；
+        手机号/QQ/数字身份 三种方式也引导跳到注册页。
+-->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>登录 - 拼多多</title>
+  <link rel="stylesheet" href="fonts/font_f7pxn1abi9u/iconfont.css">
+  <link rel="stylesheet" href="css/pdd.css">
+</head>
+
+<body class="gxh-body" style="padding-bottom:0">
+  <div class="gxh-login">
+    <div class="gxh-login-top">
+      <a class="gxh-close" href="profile.html">✕</a>
+      <a href="register.html" style="color:#333;text-decoration:none;font-size:15px">更多</a>
+    </div>
+
+    <div class="gxh-login-logo">
+      <div class="gxh-logo-mark">拼</div>
+      <div class="gxh-logo-text">拼多多</div>
+    </div>
+
+    <p class="gxh-login-agree">登录即表示同意服务协议与隐私政策</p>
+
+    <button class="gxh-wechat-btn" id="gxh_wx_login">
+      <i>💬</i>微信登录
+    </button>
+
+    <div class="gxh-login-divider">其他方式登录</div>
+
+    <div class="gxh-login-ways">
+      <div class="gxh-login-way gxh-w-phone" data-mode="phone"><i>📱</i><span>手机号</span></div>
+      <div class="gxh-login-way gxh-w-qq" data-mode="qq"><i>🐧</i><span>QQ</span></div>
+      <div class="gxh-login-way gxh-w-id" data-mode="id"><i>ID</i><span>数字身份</span></div>
+    </div>
+
+    <p class="gxh-login-safe"><i>🛡</i>平台用户信息泄露风险由中国人寿财险承保</p>
+  </div>
+
+  <script src="js/gxh_config.js"></script>
+  <script src="js/gxh_common.js"></script>
+  <script>
+    const GXH_API_BASE = (window.GXH_API_BASE || '') + '/api';
+
+    async function mockWechatLogin() {
+      gxh_toast('正在调起微信授权…');
+      await new Promise(r => setTimeout(r, 700));
+
+      try {
+        const resp = await fetch(GXH_API_BASE + '/auth/login', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: 'wechat_user', password: 'wechat123' })
+        });
+        const json = await resp.json();
+        console.log('[微信登录] 返回:', json);
+        if (json.code === 0) {
+          gxh_setLogin(json.data.token, json.data.user, true);
+          gxh_toast('登录成功，欢迎回来！');
+          setTimeout(() => { location.href = 'profile.html'; }, 500);
+          return;
+        }
+      } catch (e) {
+        console.warn('[微信登录] 接口调用失败，走模拟登录', e);
+      }
+
+      gxh_setLogin('wx-mock-token-' + Date.now(), {
+        id: 'wx_' + Date.now(),
+        username: 'wechat_user',
+        nickname: '微信用户',
+        avatar: '🙂',
+        role: 'user'
+      }, true);
+      gxh_toast('登录成功（演示模式）');
+      setTimeout(() => { location.href = 'profile.html'; }, 500);
+    }
+
+    document.getElementById('gxh_wx_login').addEventListener('click', mockWechatLogin);
+
+    document.querySelectorAll('.gxh-login-way').forEach(w => {
+      w.addEventListener('click', () => {
+        gxhToast('该登录方式暂不可用，请点右上角"更多"注册账号');
+      });
+    });
+
+    console.log('[登录页] 微信登录 / 更多 → register.html');
+  </script>
+</body>
+
+</html>

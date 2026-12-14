@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<!--
+  页面名称：搜索页
+  姓名：gaoxinhe | 学号：24001010223 |
+  时间：2026-12-08 | 大模型：DeepSeek-V4-Flash
+  说明：按拼多多真机搜索页截图实现：返回 + 搜索框 + 搜索按钮、最近搜索标签、
+        搜索发现标签、两列搜索结果。
+-->
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>搜索 - 拼多多</title>
+  <link rel="stylesheet" href="fonts/font_f7pxn1abi9u/iconfont.css">
+  <link rel="stylesheet" href="css/pdd.css">
+</head>
+
+<body class="gxh-body">
+  <!-- 顶部搜索 -->
+  <div class="gxh-search-bar">
+    <a class="gxh-detail-back" href="index.html"
+      style="position:static;background:none;color:#333;font-size:20px;width:auto;height:auto;border-radius:0">‹</a>
+    <div class="gxh-search-input-wrap" style="height:36px">
+      <span class="gxh-cat-prefix" style="font-size:13px;color:#333">商品 ▾</span>
+      <input type="search" value="狗狗过冬神器农村" id="gxh_kw"
+        style="flex:1;min-width:0;border:0;outline:none;background:transparent;font-size:14px">
+      <span class="gxh-search-camera">📷</span>
+    </div>
+    <span class="gxh-search-btn" id="gxh_do_search">搜索</span>
+  </div>
+
+  <!-- 最近搜索 -->
+  <div class="gxh-search-block">
+    <div class="gxh-block-title">
+      <span>🕘 最近搜索</span>
+      <span class="gxh-block-act" id="gxh_clear_his">🗑️</span>
+    </div>
+    <div class="gxh-tag-row" id="gxh_his_row">
+      <span class="gxh-search-tag">莫名其妙的东西</span>
+      <span class="gxh-search-tag">吧唧</span>
+      <span class="gxh-search-tag">椅子</span>
+      <span class="gxh-search-tag">劲仔</span>
+      <span class="gxh-search-tag">白鞋</span>
+      <span class="gxh-search-tag">宿舍屯粮</span>
+      <span class="gxh-search-tag">耳塞</span>
+      <span class="gxh-search-tag">更多 ▾</span>
+    </div>
+  </div>
+
+  <!-- 搜索发现 -->
+  <div class="gxh-search-block">
+    <div class="gxh-block-title">
+      <span>🧭 搜索发现</span>
+      <span class="gxh-block-act">👁️ | ☰</span>
+    </div>
+    <div class="gxh-tag-row">
+      <span class="gxh-search-tag">iqoo12pro机壳<span class="gxh-hot-tag">热</span></span>
+      <span class="gxh-search-tag">狗窝</span>
+      <span class="gxh-search-tag">白鞋</span>
+      <span class="gxh-search-tag">洗面奶</span>
+      <span class="gxh-search-tag">男鞋</span>
+      <span class="gxh-search-tag">面包</span>
+      <span class="gxh-search-tag">零食</span>
+      <span class="gxh-search-tag">鞋子</span>
+      <span class="gxh-search-tag">椅子</span>
+      <span class="gxh-search-tag">t恤</span>
+      <span class="gxh-search-tag">冬季狗窝</span>
+      <span class="gxh-search-tag">收纳包</span>
+      <span class="gxh-search-tag">早餐</span>
+      <span class="gxh-search-tag">牛奶</span>
+      <span class="gxh-search-tag">吧唧</span>
+    </div>
+  </div>
+
+  <!-- 搜索结果 -->
+  <div class="gxh-goods-container">
+    <div class="gxh-goods-item">
+      <a href="detail.html?id=G1002">
+        <img src="images/p-hook.jpg" alt="吸盘挂钩">
+        <div class="gxh-goods-info">
+          <p class="gxh-goods-name">反复拆装不伤墙面吸盘玄关挂钩免打孔</p>
+          <div class="gxh-goods-tag">预计后天送达 <em>同款热销</em></div>
+          <div class="gxh-price-row">
+            <span class="gxh-price-now"><small>¥</small>2.6</span>
+          </div>
+          <p class="gxh-price-sold">本店已拼900万+件</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="gxh-goods-item">
+      <a href="detail.html?id=G3005">
+        <img src="images/p-copybook.jpg" alt="英语字帖">
+        <div class="gxh-goods-info">
+          <p class="gxh-goods-name">【旗舰店】衡水体英语字帖初中高中考研</p>
+          <div class="gxh-goods-tag">预计后天送达 <em>653人收藏</em></div>
+          <div class="gxh-price-row">
+            <span class="gxh-price-now"><small>¥</small>11.8</span>
+          </div>
+          <p class="gxh-price-sold">全店总售900万+件</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="gxh-goods-item">
+      <a href="detail.html?id=G3006">
+        <img src="images/p-picturebook.jpg" alt="绘本">
+        <div class="gxh-goods-info">
+          <p class="gxh-goods-name">亡羊补牢 揠苗助长 中国经典故事绘本</p>
+          <div class="gxh-goods-tag">注音版 <em>已包邮</em></div>
+          <div class="gxh-price-row">
+            <span class="gxh-price-now"><small>¥</small>9.9</span>
+          </div>
+          <p class="gxh-price-sold">已拼32万+件</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="gxh-goods-item">
+      <a href="detail.html?id=G3007">
+        <img src="images/p-protein.jpg" alt="蛋白粉">
+        <div class="gxh-goods-info">
+          <p class="gxh-goods-name">汤臣倍健星钻蛋白粉 增强免疫力</p>
+          <div class="gxh-goods-tag">官方旗舰店 <em>正品险</em></div>
+          <div class="gxh-price-row">
+            <span class="gxh-price-now"><small>¥</small>128</span>
+          </div>
+          <p class="gxh-price-sold">累计销售1.6亿罐</p>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 底部导航 -->
+  <footer class="gxh-bottom-nav">
+    <ul>
+      <li><i class="iconfont icon-shouye"></i><div>首页</div></li>
+      <li class="gxh-nav-badge"><i class="iconfont icon-a-duoduoshipintab"></i><div>多多视频</div><span>8</span></li>
+      <li><div class="gxh-nav-1212">12.12</div><div>点我领券</div></li>
+      <li class="gxh-nav-badge"><i class="iconfont icon-liaotianjilu"></i><div>聊天</div><span>99+</span></li>
+      <li><i class="iconfont icon-gerenzhongxin-zhihui"></i><div>个人中心</div></li>
+    </ul>
+  </footer>
+
+  <script src="js/gxh_nav.js"></script>
+  <script>
+    // 搜索按钮：把关键词回写到地址栏并提示（静态演示）
+    document.getElementById('gxh_do_search').addEventListener('click', () => {
+      const kw = document.getElementById('gxh_kw').value.trim();
+      if (!kw) { gxhToast('请输入搜索关键词'); return; }
+      console.log('[搜索] 关键词：', kw);
+      location.href = 'search.html?kw=' + encodeURIComponent(kw);
+      gxhToast('搜索：' + kw);
+    });
+    // 标签点击：回填到输入框
+    document.querySelectorAll('.gxh-search-tag').forEach(t => {
+      t.addEventListener('click', () => {
+        document.getElementById('gxh_kw').value = t.textContent.replace('热', '').trim();
+        console.log('[搜索] 选择标签：', t.textContent.trim());
+      });
+    });
+    // 清空最近搜索
+    document.getElementById('gxh_clear_his').addEventListener('click', () => {
+      document.getElementById('gxh_his_row').innerHTML = '';
+      gxhToast('已清空搜索历史');
+    });
+  </script>
+</body>
+
+</html>

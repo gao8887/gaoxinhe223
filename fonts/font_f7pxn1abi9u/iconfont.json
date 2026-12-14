@@ -1,0 +1,44 @@
+{
+  "id": "",
+  "name": "",
+  "font_family": "iconfont",
+  "css_prefix_text": "icon-",
+  "description": "",
+  "glyphs": [
+    {
+      "icon_id": "4553731",
+      "name": "聊天记录",
+      "font_class": "liaotianjilu",
+      "unicode": "e7dc",
+      "unicode_decimal": 59356
+    },
+    {
+      "icon_id": "6332613",
+      "name": "首页",
+      "font_class": "shouye",
+      "unicode": "e621",
+      "unicode_decimal": 58913
+    },
+    {
+      "icon_id": "23955540",
+      "name": "多多视频 tab 点亮",
+      "font_class": "a-duoduoshipintab",
+      "unicode": "e604",
+      "unicode_decimal": 58884
+    },
+    {
+      "icon_id": "32419327",
+      "name": "双十一",
+      "font_class": "shuangshiyi",
+      "unicode": "e661",
+      "unicode_decimal": 58977
+    },
+    {
+      "icon_id": "33987000",
+      "name": "个人中心-置灰",
+      "font_class": "gerenzhongxin-zhihui",
+      "unicode": "e61e",
+      "unicode_decimal": 58910
+    }
+  ]
+}
